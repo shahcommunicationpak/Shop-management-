@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Manager - Mobile Accessories</title>
+
+<!-- ===== PWA MANIFEST (embedded) ===== -->
+<link rel="manifest" href='data:application/manifest+json,{"name":"Shop Manager","short_name":"Shop Manager","description":"Mobile Accessories Shop Manager","start_url":".","display":"standalone","background_color":"#1e3c72","theme_color":"#1e3c72","orientation":"portrait","icons":[{"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMWUzYzcyIi8+PHRleHQgeD0iMjU2IiB5PSIzMjAiIGZvbnQtc2l6ZT0iMjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj7wn5OxPC90ZXh0Pjwvc3ZnPg==","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}]}'>
+<meta name="theme-color" content="#1e3c72">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shop Manager">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMWUzYzcyIi8+PHRleHQgeD0iMjU2IiB5PSIzMjAiIGZvbnQtc2l6ZT0iMjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj7wn5OxPC90ZXh0Pjwvc3ZnPg==">
+
+<!-- ===== BARCODE LIBRARY ===== -->
+<script src="https://unpkg.com/@zxing/library@0.20.0/umd/index.min.js"></script>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f0f2f5; color: #222; padding-bottom: 80px; }
+  .urdu { font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', Tahoma, sans-serif; direction: rtl; }
+  header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: #fff; padding: 16px; text-align: center; position: sticky; top: 0; z-index: 50; }
+  header h1 { font-size: 1.2rem; }
+  header p { font-size: 0.75rem; opacity: 0.85; margin-top: 2px; }
+  nav { display: flex; overflow-x: auto; background: #fff; border-bottom: 2px solid #e0e0e0; position: sticky; top: 63px; z-index: 40; }
+  nav button { flex: 1; min-width: 85px; padding: 10px 6px; border: none; background: #fff; cursor: pointer; font-size: 0.72rem; border-bottom: 3px solid transparent; transition: 0.2s; }
+  nav button.active { border-bottom-color: #2a5298; color: #2a5298; font-weight: bold; background: #f5f8ff; }
+  main { padding: 12px; max-width: 900px; margin: 0 auto; }
+  section { display: none; } section.active { display: block; }
+  .card { background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  .card h2 { font-size: 1rem; margin-bottom: 10px; color: #1e3c72; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; padding: 14px; border-radius: 10px; }
+  .stat.green { background: linear-gradient(135deg, #11998e, #38ef7d); }
+  .stat.orange { background: linear-gradient(135deg, #f7971e, #ffd200); color: #222; }
+  .stat.red { background: linear-gradient(135deg, #eb3349, #f45c43); }
+  .stat .label { font-size: 0.72rem; opacity: 0.9; }
+  .stat .value { font-size: 1.15rem; font-weight: bold; margin-top: 4px; }
+  input, select, button.btn { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 0.9rem; }
+  input:focus, select:focus { outline: 2px solid #2a5298; border-color: transparent; }
+  button.btn { background: #2a5298; color: #fff; border: none; cursor: pointer; font-weight: bold; transition: 0.2s; }
+  button.btn:hover { background: #1e3c72; }
+  button.btn.green { background: #11998e; }
+  button.btn.red { background: #eb3349; }
+  button.btn.small { width: auto; padding: 6px 10px; font-size: 0.78rem; margin: 2px; }
+  button.btn.scan { background: #6a1b9a; }
+  button.btn.photo { background: #00838f; }
+  button.btn.invoice { background: #00695c; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  th, td { padding: 8px 6px; border-bottom: 1px solid #eee; text-align: left; }
+  th { background: #f5f8ff; color: #1e3c72; font-size: 0.75rem; }
+  tr:hover { background: #fafafa; }
+  .low-stock { color: #eb3349; font-weight: bold; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.7rem; }
+  .badge.ok { background: #d4f5e4; color: #11998e; }
+  .badge.low { background: #ffd6d6; color: #eb3349; }
+  .badge.credit { background: #fff3cd; color: #856404; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row-with-scan { display: flex; gap: 6px; align-items: flex-start; }
+  .row-with-scan input, .row-with-scan select { flex: 1; }
+  .row-with-scan button { flex: 0 0 auto; padding: 10px 14px; margin: 5px 0; }
+  .item-line { display: flex; justify-content: space-between; align-items: center; padding: 8px; border: 1px solid #e5e5e5; border-radius: 8px; margin-bottom: 6px; gap: 8px; }
+  .item-line .info { flex: 1; font-size: 0.85rem; min-width: 0; }
+  .item-line .info small { color: #666; display: block; }
+  .item-line img.thumb { width: 46px; height: 46px; object-fit: cover; border-radius: 6px; flex: 0 0 auto; cursor: pointer; border: 1px solid #ddd; }
+  .empty { text-align: center; padding: 20px; color: #999; font-size: 0.85rem; }
+  .alert-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px; border-radius: 6px; margin-bottom: 10px; font-size: 0.85rem; }
+  .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); background: #222; color: #fff; padding: 10px 20px; border-radius: 25px; font-size: 0.85rem; opacity: 0; transition: 0.3s; z-index: 200; }
+  .toast.show { opacity: 1; }
+  .tabs-small { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .tabs-small button { padding: 6px 12px; border: 1px solid #ccc; background: #fff; border-radius: 20px; font-size: 0.78rem; cursor: pointer; }
+  .tabs-small button.active { background: #2a5298; color: #fff; border-color: #2a5298; }
+  @media (max-width: 400px) { .grid { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; } }
+
+  #photoPreviewWrap { display: none; align-items: center; gap: 10px; margin: 6px 0; }
+  #photoPreviewWrap img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; border: 1px solid #ddd; }
+  #photoPreviewWrap .remove { background: #eb3349; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; }
+
+  #scannerModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 300; flex-direction: column; align-items: center; justify-content: center; }
+  #scannerModal.show { display: flex; }
+  #scannerModal h3 { color: #fff; font-size: 0.95rem; margin-bottom: 10px; text-align: center; padding: 0 12px; }
+  #scannerVideoWrap { position: relative; width: 100%; max-width: 480px; }
+  #scannerVideoWrap video { width: 100%; border-radius: 10px; }
+  #scannerVideoWrap .scan-frame { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 80%; height: 40%; border: 3px solid #38ef7d; border-radius: 8px; box-shadow: 0 0 0 9999px rgba(0,0,0,0.45); }
+  #scannerStatus { color: #ffd200; font-size: 0.8rem; margin-top: 10px; text-align: center; padding: 0 12px; }
+  #scannerModal button.close { margin-top: 14px; background: #eb3349; color: #fff; border: none; padding: 10px 24px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.9rem; }
+
+  #lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 400; align-items: center; justify-content: center; }
+  #lightbox.show { display: flex; }
+  #lightbox img { max-width: 92%; max-height: 88%; border-radius: 10px; }
+  #lightbox .close { position: absolute; top: 16px; right: 20px; color: #fff; font-size: 2rem; background: none; border: none; cursor: pointer; }
+
+  #invoicePreview { display: none; position: fixed; inset: 0; background: #e0e0e0; z-index: 500; overflow: auto; padding: 20px; }
+  #invoicePreview.show { display: block; }
+  #invoicePreview .toolbar { max-width: 780px; margin: 0 auto 12px; display: flex; gap: 8px; justify-content: flex-end; }
+  #invoicePreview .toolbar button { padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem; }
+  #invoicePreview .toolbar button.print { background: #2a5298; color: #fff; }
+  #invoicePreview .toolbar button.close { background: #eb3349; color: #fff; }
+  #invoicePaper { background: #fff; max-width: 780px; margin: 0 auto; padding: 30px 36px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); color: #111; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+  #invoicePaper .inv-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #1e3c72; padding-bottom: 14px; margin-bottom: 18px; }
+  #invoicePaper .inv-head .shop-name { font-size: 1.4rem; font-weight: bold; color: #1e3c72; }
+  #invoicePaper .inv-head .shop-info { font-size: 0.78rem; color: #555; margin-top: 4px; line-height: 1.5; }
+  #invoicePaper .inv-head .inv-title { text-align: right; }
+  #invoicePaper .inv-head .inv-title h2 { font-size: 1.2rem; color: #1e3c72; }
+  #invoicePaper .inv-head .inv-title div { font-size: 0.78rem; color: #555; margin-top: 4px; }
+  #invoicePaper .inv-meta { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 0.82rem; }
+  #invoicePaper .inv-meta div { line-height: 1.7; }
+  #invoicePaper .inv-meta b { color: #1e3c72; }
+  #invoicePaper table.inv-items { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.82rem; }
+  #invoicePaper table.inv-items th { background: #1e3c72; color: #fff; padding: 8px 10px; text-align: left; font-weight: bold; }
+  #invoicePaper table.inv-items td { padding: 8px 10px; border-bottom: 1px solid #ddd; }
+  #invoicePaper table.inv-items tr:nth-child(even) td { background: #f7f9fc; }
+  #invoicePaper .inv-totals { display: flex; justify-content: flex-end; }
+  #invoicePaper .inv-totals table { min-width: 260px; font-size: 0.85rem; }
+  #invoicePaper .inv-totals td { padding: 6px 10px; }
+  #invoicePaper .inv-totals td:last-child { text-align: right; font-weight: bold; }
+  #invoicePaper .inv-totals .grand { background: #1e3c72; color: #fff; font-size: 1rem; }
+  #invoicePaper .inv-foot { margin-top: 30px; text-align: center; font-size: 0.78rem; color: #666; border-top: 1px dashed #aaa; padding-top: 14px; }
+  #invoicePaper .paid-stamp { display: inline-block; padding: 4px 14px; border: 2px solid #11998e; color: #11998e; border-radius: 6px; font-weight: bold; transform: rotate(-4deg); }
+  #invoicePaper .due-stamp { display: inline-block; padding: 4px 14px; border: 2px solid #eb3349; color: #eb3349; border-radius: 6px; font-weight: bold; transform: rotate(-4deg); }
+
+  @media print {
+    body * { visibility: hidden; }
+    #invoicePaper, #invoicePaper * { visibility: visible; }
+    #invoicePaper { position: absolute; left: 0; top: 0; box-shadow: none; margin: 0; padding: 20px; max-width: 100%; }
+    #invoicePreview { padding: 0; background: #fff; }
+    #invoicePreview .toolbar { display: none; }
+    nav, header, main, .toast { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📱 Shop Manager</h1>
+  <p>Mobile Accessories — <span class="urdu" style="font-size:0.75rem;">موبائل لوازمات</span></p>
+</header>
+
+<nav>
+  <button data-tab="dashboard" class="active">📊 Dashboard</button>
+  <button data-tab="products">📦 Products</button>
+  <button data-tab="purchase">🛒 Purchase</button>
+  <button data-tab="sale">💰 Sale</button>
+  <button data-tab="customers">👥 Customers</button>
+  <button data-tab="expenses">💸 Expenses</button>
+  <button data-tab="reports">📈 Reports</button>
+  <button data-tab="backup">💾 Backup</button>
+</nav>
+
+<main>
+
+  <section id="dashboard" class="active">
+    <div class="alert-box" id="lowStockAlert" style="display:none;"></div>
+    <div class="card">
+      <h2>📊 Dashboard <span class="urdu" style="font-size:0.75rem;">ڈیش بورڈ</span></h2>
+      <div class="grid">
+        <div class="stat green"><div class="label">Today's Sales</div><div class="value" id="dTodaySales">Rs 0</div></div>
+        <div class="stat orange"><div class="label">Today's Profit</div><div class="value" id="dTodayProfit">Rs 0</div></div>
+        <div class="stat"><div class="label">Today's Purchases</div><div class="value" id="dTodayPurchase">Rs 0</div></div>
+        <div class="stat"><div class="label">Stock Value</div><div class="value" id="dStockValue">Rs 0</div></div>
+        <div class="stat green"><div class="label">Total Sales</div><div class="value" id="dTotalSales">Rs 0</div></div>
+        <div class="stat orange"><div class="label">Total Profit</div><div class="value" id="dTotalProfit">Rs 0</div></div>
+        <div class="stat"><div class="label">Total Products</div><div class="value" id="dTotalProducts">0</div></div>
+        <div class="stat red"><div class="label">Low Stock Items</div><div class="value" id="dLowStockCount">0</div></div>
+        <div class="stat red"><div class="label">Total Udhaar</div><div class="value" id="dTotalUdhaar">Rs 0</div></div>
+        <div class="stat orange"><div class="label">Total Customers</div><div class="value" id="dTotalCustomers">0</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>⚠️ Low Stock Items</h2>
+      <div id="lowStockList"></div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="card">
+      <h2>➕ Add Product</h2>
+      <input id="pName" placeholder="Product Name / نام">
+      <div class="row-with-scan">
+        <input id="pCode" placeholder="Product Code / بارکوڈ">
+        <button class="btn scan" onclick="openScanner('pCode')">📷</button>
+      </div>
+      <input id="pCategory" placeholder="Category / کیٹیگری">
+      <div class="row">
+        <input id="pPurchasePrice" type="number" placeholder="Purchase Price">
+        <input id="pSalePrice" type="number" placeholder="Sale Price">
+      </div>
+      <div class="row">
+        <input id="pStock" type="number" placeholder="Opening Stock">
+        <input id="pThreshold" type="number" placeholder="Low Stock Alert (e.g. 5)">
+      </div>
+      <button class="btn photo" onclick="document.getElementById('pPhotoInput').click()" style="margin-top:5px;">📸 Take Photo / تصویر</button>
+      <input type="file" id="pPhotoInput" accept="image/*" capture="environment" style="display:none;" onchange="handlePhoto(event)">
+      <div id="photoPreviewWrap">
+        <img id="photoPreview" alt="">
+        <button class="remove" onclick="removePhoto()">✕ Remove</button>
+      </div>
+      <button class="btn" onclick="addProduct()">Save Product</button>
+    </div>
+
+    <div class="card">
+      <h2>📦 Products</h2>
+      <input id="searchProduct" placeholder="🔍 Search..." oninput="renderProducts()">
+      <div id="productsList" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <section id="purchase">
+    <div class="card">
+      <h2>🛒 Add Purchase</h2>
+      <div class="row-with-scan">
+        <select id="purProduct" style="flex:1;"></select>
+        <button class="btn scan" onclick="openScanner('purProduct')">📷</button>
+      </div>
+      <div class="row">
+        <input id="purQty" type="number" placeholder="Quantity">
+        <input id="purPrice" type="number" placeholder="Purchase Price">
+      </div>
+      <input id="purNote" placeholder="Note (optional)">
+      <button class="btn green" onclick="addPurchase()">Add Stock</button>
+    </div>
+    <div class="card">
+      <h2>📋 Purchase History</h2>
+      <div id="purchaseList"></div>
+    </div>
+  </section>
+
+  <section id="sale">
+    <div class="card">
+      <h2>💰 New Sale</h2>
+      <div class="row-with-scan">
+        <select id="saleProduct" style="flex:1;"></select>
+        <button class="btn scan" onclick="openScanner('saleProduct')">📷</button>
+      </div>
+      <div class="row">
+        <input id="saleQty" type="number" placeholder="Quantity" value="1">
+        <input id="salePrice" type="number" placeholder="Sale Price">
+      </div>
+      <input id="saleDiscount" type="number" placeholder="Discount (Rs)" value="0">
+      <label style="font-size:0.8rem;margin-top:8px;display:block;">Customer (optional)</label>
+      <select id="saleCustomer">
+        <option value="">-- Walk-in (Cash) --</option>
+      </select>
+      <div id="creditFields" style="display:none;margin-top:6px;">
+        <label style="font-size:0.8rem;color:#856404;font-weight:bold;">💳 Credit Sale (Udhaar)</label>
+        <input id="salePaid" type="number" placeholder="Paid Now (Rs)" value="0">
+      </div>
+      <button class="btn green" onclick="addSale()">Complete Sale</button>
+    </div>
+    <div class="card">
+      <h2>📋 Today's Sales</h2>
+      <div id="saleList"></div>
+    </div>
+  </section>
+
+  <section id="customers">
+    <div class="card">
+      <h2>➕ Add Customer</h2>
+      <input id="cName" placeholder="Customer Name">
+      <input id="cPhone" placeholder="Phone">
+      <input id="cAddress" placeholder="Address (optional)">
+      <button class="btn" onclick="addCustomer()">Save Customer</button>
+    </div>
+    <div class="card">
+      <h2>👥 Customers & Udhaar</h2>
+      <input id="searchCustomer" placeholder="🔍 Search customer" oninput="renderCustomers()">
+      <div id="customersList" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <section id="expenses">
+    <div class="card">
+      <h2>💸 Add Expense</h2>
+      <input id="expTitle" placeholder="Expense Title">
+      <input id="expAmount" type="number" placeholder="Amount (Rs)">
+      <input id="expNote" placeholder="Note (optional)">
+      <button class="btn red" onclick="addExpense()">Add Expense</button>
+    </div>
+    <div class="card">
+      <h2>📋 Expense History</h2>
+      <div id="expenseList"></div>
+    </div>
+  </section>
+
+  <section id="reports">
+    <div class="card">
+      <h2>📈 Reports</h2>
+      <div class="tabs-small">
+        <button class="active" onclick="setReportRange('today', this)">Today</button>
+        <button onclick="setReportRange('week', this)">7 Days</button>
+        <button onclick="setReportRange('month', this)">This Month</button>
+        <button onclick="setReportRange('all', this)">All Time</button>
+      </div>
+      <div id="reportContent"></div>
+    </div>
+  </section>
+
+  <section id="backup">
+    <div class="card">
+      <h2>🏪 Shop Info</h2>
+      <input id="shopName" placeholder="Shop Name">
+      <input id="shopAddress" placeholder="Address">
+      <input id="shopPhone" placeholder="Phone">
+      <button class="btn" onclick="saveShopInfo()">Save Shop Info</button>
+    </div>
+    <div class="card">
+      <h2>💾 Backup & Restore</h2>
+      <button class="btn green" onclick="exportData()">⬇️ Export Backup</button>
+      <label style="display:block;margin-top:10px;font-size:0.85rem;">Import Backup:</label>
+      <input type="file" id="importFile" accept=".json" onchange="importData(event)">
+      <hr style="margin:15px 0;">
+      <button class="btn red" onclick="resetData()">🗑️ Reset All Data</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="scannerModal">
+  <h3>📷 Scan Barcode</h3>
+  <div id="scannerVideoWrap">
+    <video id="scannerVideo" playsinline muted></video>
+    <div class="scan-frame"></div>
+  </div>
+  <div id="scannerStatus">Starting camera…</div>
+  <button class="close" onclick="closeScanner()">✕ Close</button>
+</div>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <button class="close" onclick="closeLightbox()">×</button>
+  <img id="lightboxImg" alt="">
+</div>
+
+<div id="invoicePreview">
+  <div class="toolbar">
+    <button class="print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    <button class="close" onclick="closeInvoice()">✕ Close</button>
+  </div>
+  <div id="invoicePaper"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let DB = {
+  products: [], purchases: [], sales: [], expenses: [],
+  customers: [], payments: [],
+  shopInfo: { name: '', address: '', phone: '' }
+};
+
+function load() {
+  try {
+    const raw = localStorage.getItem('shopManagerDB');
+    if (raw) DB = JSON.parse(raw);
+  } catch(e) {}
+  DB.products = DB.products || [];
+  DB.purchases = DB.purchases || [];
+  DB.sales = DB.sales || [];
+  DB.expenses = DB.expenses || [];
+  DB.customers = DB.customers || [];
+  DB.payments = DB.payments || [];
+  DB.shopInfo = DB.shopInfo || { name: '', address: '', phone: '' };
+}
+function save() {
+  try { localStorage.setItem('shopManagerDB', JSON.stringify(DB)); }
+  catch(e) { toast('Storage full!'); }
+}
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function today() { return new Date().toISOString().slice(0,10); }
+function fmt(n) { return 'Rs ' + (Number(n)||0).toLocaleString('en-PK', {maximumFractionDigits:0}); }
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'dashboard') renderDashboard();
+    if (btn.dataset.tab === 'products') renderProducts();
+    if (btn.dataset.tab === 'purchase') { refreshProductDropdowns(); renderPurchases(); }
+    if (btn.dataset.tab === 'sale') { refreshProductDropdowns(); refreshCustomerDropdown(); renderSales(); }
+    if (btn.dataset.tab === 'customers') renderCustomers();
+    if (btn.dataset.tab === 'expenses') renderExpenses();
+    if (btn.dataset.tab === 'reports') renderReport();
+    if (btn.dataset.tab === 'backup') loadShopInfo();
+  });
+});
+
+let currentPhotoData = null;
+function handlePhoto(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const maxSide = 300;
+      let { width, height } = img;
+      if (width > height && width > maxSide) { height *= maxSide / width; width = maxSide; }
+      else if (height > maxSide) { width *= maxSide / height; height = maxSide; }
+      const canvas = document.createElement('canvas');
+      canvas.width = width; canvas.height = height;
+      canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+      currentPhotoData = canvas.toDataURL('image/jpeg', 0.7);
+      document.getElementById('photoPreview').src = currentPhotoData;
+      document.getElementById('photoPreviewWrap').style.display = 'flex';
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+  ev.target.value = '';
+}
+function removePhoto() {
+  currentPhotoData = null;
+  document.getElementById('photoPreviewWrap').style.display = 'none';
+}
+
+function nextProductCode() {
+  const nums = DB.products.map(p => (p.code||'').match(/(\d+)$/)).filter(m => m).map(m => parseInt(m[1]));
+  const n = nums.length ? Math.max(...nums) + 1 : 1;
+  return 'ACC-' + String(n).padStart(3,'0');
+}
+function addProduct() {
+  const name = document.getElementById('pName').value.trim();
+  if (!name) { toast('Enter product name'); return; }
+  let code = document.getElementById('pCode').value.trim() || nextProductCode();
+  const category = document.getElementById('pCategory').value.trim();
+  const purchasePrice = parseFloat(document.getElementById('pPurchasePrice').value) || 0;
+  const salePrice = parseFloat(document.getElementById('pSalePrice').value) || 0;
+  const stock = parseFloat(document.getElementById('pStock').value) || 0;
+  const threshold = parseFloat(document.getElementById('pThreshold').value) || 5;
+  const photo = currentPhotoData || null;
+  DB.products.push({ id: uid(), code, name, category, purchasePrice, salePrice, stock, threshold, photo });
+  save();
+  ['pName','pCode','pCategory','pPurchasePrice','pSalePrice','pStock','pThreshold']
+    .forEach(id => document.getElementById(id).value = '');
+  removePhoto();
+  toast('Product saved ✅');
+  renderProducts();
+}
+function deleteProduct(id) {
+  if (!confirm('Delete product?')) return;
+  DB.products = DB.products.filter(p => p.id !== id);
+  save(); renderProducts();
+}
+function renderProducts() {
+  const q = (document.getElementById('searchProduct').value || '').toLowerCase();
+  const list = DB.products.filter(p =>
+    p.name.toLowerCase().includes(q) || (p.code||'').toLowerCase().includes(q)
+  );
+  const container = document.getElementById('productsList');
+  if (!list.length) {
+    container.innerHTML = '<div class="empty">No products yet.</div>';
+    return;
+  }
+  container.innerHTML = list.map(p => `
+    <div class="item-line">
+      ${p.photo ? `<img class="thumb" src="${p.photo}" onclick="openLightbox('${p.id}')">` : ''}
+      <div class="info">
+        <b>${p.name}</b> <small style="display:inline;">(${p.code})</small>
+        <small>Buy: ${fmt(p.purchasePrice)} · Sell: ${fmt(p.salePrice)} · Stock: ${p.stock}
+        ${p.stock <= p.threshold ? '<span class="badge low">LOW</span>' : '<span class="badge ok">OK</span>'}</small>
+      </div>
+      <button class="btn red small" onclick="deleteProduct('${p.id}')">✕</button>
+    </div>`).join('');
+}
+function openLightbox(productId) {
+  const p = DB.products.find(x => x.id === productId);
+  if (!p || !p.photo) return;
+  document.getElementById('lightboxImg').src = p.photo;
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('show'); }
+
+function refreshProductDropdowns() {
+  const opts = DB.products.map(p =>
+    `<option value="${p.id}" data-price="${p.purchasePrice}" data-sale="${p.salePrice}">${p.name} (${p.code}) — Stock: ${p.stock}</option>`
+  ).join('');
+  const pur = document.getElementById('purProduct');
+  const sal = document.getElementById('saleProduct');
+  pur.innerHTML = '<option value="">-- Select --</option>' + opts;
+  sal.innerHTML = '<option value="">-- Select --</option>' + opts;
+  pur.onchange = () => {
+    const sel = pur.selectedOptions[0];
+    if (sel && sel.dataset.price) document.getElementById('purPrice').value = sel.dataset.price;
+  };
+  sal.onchange = () => {
+    const sel = sal.selectedOptions[0];
+    if (sel && sel.dataset.sale) document.getElementById('salePrice').value = sel.dataset.sale;
+  };
+}
+
+function addPurchase() {
+  const pid = document.getElementById('purProduct').value;
+  const qty = parseFloat(document.getElementById('purQty').value) || 0;
+  const price = parseFloat(document.getElementById('purPrice').value) || 0;
+  const note = document.getElementById('purNote').value.trim();
+  if (!pid || qty <= 0) { toast('Select product & quantity'); return; }
+  const product = DB.products.find(p => p.id === pid);
+  if (!product) return;
+  const oldValue = product.stock * product.purchasePrice;
+  const newValue = qty * price;
+  product.stock += qty;
+  product.purchasePrice = product.stock > 0 ? (oldValue + newValue) / product.stock : price;
+  DB.purchases.push({ id: uid(), productId: pid, code: product.code, name: product.name, qty, price, total: qty * price, note, date: today() });
+  save();
+  ['purQty','purPrice','purNote'].forEach(id => document.getElementById(id).value = '');
+  refreshProductDropdowns(); renderPurchases();
+  toast('Stock added ✅');
+}
+function renderPurchases() {
+  const c = document.getElementById('purchaseList');
+  if (!DB.purchases.length) { c.innerHTML = '<div class="empty">No purchases yet.</div>'; return; }
+  const sorted = [...DB.purchases].reverse();
+  c.innerHTML = sorted.map(x => `
+    <div class="item-line"><div class="info"><b>${x.name}</b> (${x.code})
+      <small>Qty: ${x.qty} × ${fmt(x.price)} = ${fmt(x.total)} · ${x.date}${x.note ? ' · ' + x.note : ''}</small>
+    </div></div>`).join('');
+}
+
+function refreshCustomerDropdown() {
+  const sel = document.getElementById('saleCustomer');
+  const opts = DB.customers.map(c =>
+    `<option value="${c.id}">${c.name}${c.phone ? ' (' + c.phone + ')' : ''}</option>`
+  ).join('');
+  sel.innerHTML = '<option value="">-- Walk-in (Cash) --</option>' + opts;
+  sel.onchange = () => {
+    const hasCustomer = !!sel.value;
+    document.getElementById('creditFields').style.display = hasCustomer ? 'block' : 'none';
+    if (!hasCustomer) document.getElementById('salePaid').value = 0;
+  };
+}
+function addCustomer() {
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const address = document.getElementById('cAddress').value.trim();
+  if (!name) { toast('Enter customer name'); return; }
+  DB.customers.push({ id: uid(), name, phone, address, createdAt: today() });
+  save();
+  ['cName','cPhone','cAddress'].forEach(id => document.getElementById(id).value = '');
+  toast('Customer added ✅');
+  renderCustomers();
+  refreshCustomerDropdown();
+}
+function customerBalance(customerId) {
+  const creditSales = DB.sales.filter(s => s.customerId === customerId).reduce((a,s) => a + (s.due || 0), 0);
+  const payments = DB.payments.filter(p => p.customerId === customerId).reduce((a,p) => a + p.amount, 0);
+  return creditSales - payments;
+}
+function renderCustomers() {
+  const q = (document.getElementById('searchCustomer').value || '').toLowerCase();
+  const list = DB.customers.filter(c =>
+    c.name.toLowerCase().includes(q) || (c.phone||'').includes(q)
+  );
+  const container = document.getElementById('customersList');
+  if (!list.length) { container.innerHTML = '<div class="empty">No customers yet.</div>'; return; }
+  container.innerHTML = list.map(c => {
+    const bal = customerBalance(c.id);
+    const balHtml = bal > 0
+      ? `<span class="badge credit">Udhaar: ${fmt(bal)}</span>`
+      : `<span class="badge ok">Clear</span>`;
+    return `
+    <div class="item-line" style="flex-direction:column;align-items:stretch;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="info"><b>${c.name}</b> ${c.phone ? `<small style="display:inline;">📞 ${c.phone}</small>` : ''}
+          <small>${c.address || ''}</small>
+          <div style="margin-top:4px;">${balHtml}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+        <button class="btn green small" onclick="openPaymentModal('${c.id}')">💵 Add Payment</button>
+        <button class="btn small" onclick="viewCustomerHistory('${c.id}')">📋 History</button>
+        <button class="btn red small" onclick="deleteCustomer('${c.id}')">🗑️</button>
+      </div>
+      <div id="history-${c.id}" style="display:none;margin-top:10px;"></div>
+    </div>`;
+  }).join('');
+}
+function deleteCustomer(id) {
+  const bal = customerBalance(id);
+  if (bal !== 0 && !confirm('Outstanding udhaar: ' + fmt(bal) + '. Delete anyway?')) return;
+  if (!confirm('Delete customer?')) return;
+  DB.customers = DB.customers.filter(c => c.id !== id);
+  save(); renderCustomers(); refreshCustomerDropdown();
+}
+function openPaymentModal(customerId) {
+  const c = DB.customers.find(x => x.id === customerId);
+  if (!c) return;
+  const bal = customerBalance(customerId);
+  const input = prompt(`Payment from ${c.name}\nOutstanding: ${fmt(bal)}\n\nEnter amount (Rs):`, '');
+  if (input === null) return;
+  const amount = parseFloat(input);
+  if (!amount || amount <= 0) { toast('Invalid amount'); return; }
+  DB.payments.push({ id: uid(), customerId, amount, date: today() });
+  save(); renderCustomers(); toast('Payment recorded ✅'); renderDashboard();
+}
+function viewCustomerHistory(customerId) {
+  const div = document.getElementById('history-' + customerId);
+  if (!div) return;
+  if (div.style.display === 'block') { div.style.display = 'none'; return; }
+  const sales = DB.sales.filter(s => s.customerId === customerId).reverse();
+  const payments = DB.payments.filter(p => p.customerId === customerId).reverse();
+  let html = '<div style="background:#f9f9f9;padding:10px;border-radius:8px;font-size:0.8rem;">';
+  html += '<b>Sales:</b>';
+  if (!sales.length) html += '<div style="color:#999;">None</div>';
+  else sales.forEach(s => {
+    html += `<div style="padding:4px 0;border-bottom:1px solid #eee;">${s.date} — ${s.name} × ${s.qty} = ${fmt(s.total)} ${s.due > 0 ? `<span style="color:#eb3349;">(Due: ${fmt(s.due)})</span>` : '<span style="color:#11998e;">(Paid)</span>'}</div>`;
+  });
+  html += '<b style="display:block;margin-top:8px;">Payments:</b>';
+  if (!payments.length) html += '<div style="color:#999;">None</div>';
+  else payments.forEach(p => {
+    html += `<div style="padding:4px 0;border-bottom:1px solid #eee;">${p.date} — ${fmt(p.amount)}</div>`;
+  });
+  html += '</div>';
+  div.innerHTML = html; div.style.display = 'block';
+}
+
+function addSale() {
+  const pid = document.getElementById('saleProduct').value;
+  const qty = parseFloat(document.getElementById('saleQty').value) || 0;
+  const price = parseFloat(document.getElementById('salePrice').value) || 0;
+  const discount = parseFloat(document.getElementById('saleDiscount').value) || 0;
+  const customerId = document.getElementById('saleCustomer').value;
+  const paid = parseFloat(document.getElementById('salePaid').value) || 0;
+  if (!pid || qty <= 0) { toast('Select product & quantity'); return; }
+  const product = DB.products.find(p => p.id === pid);
+  if (!product) return;
+  if (product.stock < qty) { toast('Not enough stock!'); return; }
+  const total = qty * price - discount;
+  if (customerId && paid > total) { toast('Paid cannot exceed total'); return; }
+  product.stock -= qty;
+  const cost = qty * product.purchasePrice;
+  const profit = total - cost;
+  const due = customerId ? (total - paid) : 0;
+  const paidAmount = customerId ? paid : total;
+  DB.sales.push({ id: uid(), productId: pid, code: product.code, name: product.name, qty, price, discount, total, cost, profit, date: today(), customerId: customerId || null, paid: paidAmount, due });
+  save();
+  document.getElementById('saleQty').value = 1;
+  document.getElementById('saleDiscount').value = 0;
+  document.getElementById('salePrice').value = '';
+  document.getElementById('salePaid').value = 0;
+  document.getElementById('saleCustomer').value = '';
+  document.getElementById('creditFields').style.display = 'none';
+  refreshProductDropdowns(); renderSales();
+  toast('Sale recorded ✅' + (due > 0 ? ' (Udhaar: ' + fmt(due) + ')' : ''));
+  const lastSale = DB.sales[DB.sales.length - 1];
+  showInvoice(lastSale.id);
+}
+function renderSales() {
+  const c = document.getElementById('saleList');
+  const todays = DB.sales.filter(s => s.date === today()).reverse();
+  if (!todays.length) { c.innerHTML = '<div class="empty">No sales today.</div>'; return; }
+  c.innerHTML = todays.map(x => {
+    const cust = x.customerId ? DB.customers.find(c => c.id === x.customerId) : null;
+    return `
+    <div class="item-line"><div class="info"><b>${x.name}</b> (${x.code})
+      <small>Qty: ${x.qty} × ${fmt(x.price)}${x.discount ? ' - Disc ' + fmt(x.discount) : ''} = <b>${fmt(x.total)}</b> · Profit: ${fmt(x.profit)}</small>
+      ${cust ? `<small>👤 ${cust.name}${x.due > 0 ? ' · <span class="badge credit">Due ' + fmt(x.due) + '</span>' : ' · Paid'}</small>` : ''}
+      <button class="btn invoice small" onclick="showInvoice('${x.id}')" style="margin-top:4px;">🧾 Invoice</button>
+    </div></div>`;
+  }).join('');
+}
+
+function showInvoice(saleId) {
+  const sale = DB.sales.find(s => s.id === saleId);
+  if (!sale) return;
+  const customer = sale.customerId ? DB.customers.find(c => c.id === sale.customerId) : null;
+  const shop = DB.shopInfo || {};
+  const invNo = 'INV-' + sale.id.slice(-6).toUpperCase();
+  const paper = document.getElementById('invoicePaper');
+  paper.innerHTML = `
+    <div class="inv-head">
+      <div>
+        <div class="shop-name">${shop.name || 'My Mobile Accessories Shop'}</div>
+        <div class="shop-info">${shop.address ? shop.address + '<br>' : ''}${shop.phone ? '📞 ' + shop.phone : ''}</div>
+      </div>
+      <div class="inv-title"><h2>INVOICE</h2><div><b>${invNo}</b></div><div>Date: ${sale.date}</div></div>
+    </div>
+    <div class="inv-meta">
+      <div><b>Bill To:</b><br>${customer ? customer.name : 'Walk-in Customer'}<br>${customer && customer.phone ? '📞 ' + customer.phone + '<br>' : ''}${customer && customer.address ? customer.address : ''}</div>
+      <div style="text-align:right;"><b>Status:</b><br>${sale.due > 0 ? '<span class="due-stamp">UDHAAR</span>' : '<span class="paid-stamp">PAID</span>'}</div>
+    </div>
+    <table class="inv-items">
+      <thead><tr><th>#</th><th>Item</th><th>Code</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead>
+      <tbody><tr><td>1</td><td>${sale.name}</td><td>${sale.code}</td><td>${sale.qty}</td><td>${fmt(sale.price)}</td><td>${fmt(sale.qty * sale.price)}</td></tr></tbody>
+    </table>
+    <div class="inv-totals"><table>
+      <tr><td>Subtotal:</td><td>${fmt(sale.qty * sale.price)}</td></tr>
+      ${sale.discount > 0 ? `<tr><td>Discount:</td><td>- ${fmt(sale.discount)}</td></tr>` : ''}
+      <tr class="grand"><td><b>Total:</b></td><td>${fmt(sale.total)}</td></tr>
+      <tr><td>Paid:</td><td>${fmt(sale.paid)}</td></tr>
+      ${sale.due > 0 ? `<tr style="color:#eb3349;"><td><b>Balance Due:</b></td><td>${fmt(sale.due)}</td></tr>` : ''}
+    </table></div>
+    <div class="inv-foot">Thank you! — ${shop.name || ''} ${shop.phone ? '· ' + shop.phone : ''}</div>
+  `;
+  document.getElementById('invoicePreview').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeInvoice() {
+  document.getElementById('invoicePreview').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+function addExpense() {
+  const title = document.getElementById('expTitle').value.trim();
+  const amount = parseFloat(document.getElementById('expAmount').value) || 0;
+  const note = document.getElementById('expNote').value.trim();
+  if (!title || amount <= 0) { toast('Enter title & amount'); return; }
+  DB.expenses.push({ id: uid(), title, amount, note, date: today() });
+  save();
+  ['expTitle','expAmount','expNote'].forEach(id => document.getElementById(id).value = '');
+  renderExpenses();
+  toast('Expense added ✅');
+}
+function renderExpenses() {
+  const c = document.getElementById('expenseList');
+  if (!DB.expenses.length) { c.innerHTML = '<div class="empty">No expenses yet.</div>'; return; }
+  const sorted = [...DB.expenses].reverse();
+  c.innerHTML = sorted.map(x => `
+    <div class="item-line"><div class="info"><b>${x.title}</b>
+      <small>${fmt(x.amount)} · ${x.date}${x.note ? ' · ' + x.note : ''}</small>
+    </div>
+    <button class="btn red small" onclick="deleteExpense('${x.id}')">✕</button></div>`).join('');
+}
+function deleteExpense(id) {
+  if (!confirm('Delete expense?')) return;
+  DB.expenses = DB.expenses.filter(e => e.id !== id);
+  save(); renderExpenses();
+}
+
+function renderDashboard() {
+  const t = today();
+  const todaySales = DB.sales.filter(s => s.date === t).reduce((a,s) => a + s.total, 0);
+  const todayProfit = DB.sales.filter(s => s.date === t).reduce((a,s) => a + s.profit, 0);
+  const todayPurchase = DB.purchases.filter(p => p.date === t).reduce((a,p) => a + p.total, 0);
+  const todayExpense = DB.expenses.filter(e => e.date === t).reduce((a,e) => a + e.amount, 0);
+  const stockValue = DB.products.reduce((a,p) => a + p.stock * p.purchasePrice, 0);
+  const totalSales = DB.sales.reduce((a,s) => a + s.total, 0);
+  const totalProfit = DB.sales.reduce((a,s) => a + s.profit, 0) - DB.expenses.reduce((a,e) => a + e.amount, 0);
+  const lowStock = DB.products.filter(p => p.stock <= p.threshold);
+  const totalUdhaar = DB.customers.reduce((a,c) => a + customerBalance(c.id), 0);
+  document.getElementById('dTodaySales').textContent = fmt(todaySales);
+  document.getElementById('dTodayProfit').textContent = fmt(todayProfit - todayExpense);
+  document.getElementById('dTodayPurchase').textContent = fmt(todayPurchase);
+  document.getElementById('dStockValue').textContent = fmt(stockValue);
+  document.getElementById('dTotalSales').textContent = fmt(totalSales);
+  document.getElementById('dTotalProfit').textContent = fmt(totalProfit);
+  document.getElementById('dTotalProducts').textContent = DB.products.length;
+  document.getElementById('dLowStockCount').textContent = lowStock.length;
+  document.getElementById('dTotalUdhaar').textContent = fmt(totalUdhaar);
+  document.getElementById('dTotalCustomers').textContent = DB.customers.length;
+  const alertBox = document.getElementById('lowStockAlert');
+  if (lowStock.length) {
+    alertBox.style.display = 'block';
+    alertBox.innerHTML = `⚠️ <b>${lowStock.length} product(s) low on stock!</b>`;
+  } else {
+    alertBox.style.display = 'none';
+  }
+  const ls = document.getElementById('lowStockList');
+  if (!lowStock.length) ls.innerHTML = '<div class="empty">All stock OK ✅</div>';
+  else ls.innerHTML = lowStock.map(p => `
+    <div class="item-line"><div class="info"><b>${p.name}</b> (${p.code})
+      <small class="low-stock">Stock: ${p.stock} (threshold: ${p.threshold})</small>
+    </div></div>`).join('');
+}
+
+let reportRange = 'today';
+function setReportRange(range, btn) {
+  reportRange = range;
+  document.querySelectorAll('#reports .tabs-small button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderReport();
+}
+function inRange(dateStr, range) {
+  if (range === 'all') return true;
+  const d = new Date(dateStr + 'T00:00:00');
+  const now = new Date();
+  if (range === 'today') return dateStr === today();
+  if (range === 'week') { const w = new Date(now); w.setDate(w.getDate() - 6); return d >= w; }
+  if (range === 'month') return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  return true;
+}
+function renderReport() {
+  const sales = DB.sales.filter(s => inRange(s.date, reportRange));
+  const purchases = DB.purchases.filter(p => inRange(p.date, reportRange));
+  const expenses = DB.expenses.filter(e => inRange(e.date, reportRange));
+  const payments = DB.payments.filter(p => inRange(p.date, reportRange));
+  const totalSales = sales.reduce((a,s) => a + s.total, 0);
+  const totalProfit = sales.reduce((a,s) => a + s.profit, 0);
+  const totalPurchases = purchases.reduce((a,p) => a + p.total, 0);
+  const totalExpenses = expenses.reduce((a,e) => a + e.amount, 0);
+  const totalPayments = payments.reduce((a,p) => a + p.amount, 0);
+  const netProfit = totalProfit - totalExpenses;
+  const byDate = {};
+  sales.forEach(s => { byDate[s.date] = byDate[s.date] || { sales: 0, profit: 0 }; byDate[s.date].sales += s.total; byDate[s.date].profit += s.profit; });
+  const dates = Object.keys(byDate).sort().reverse();
+  let html = `
+    <div class="grid" style="margin-bottom:12px;">
+      <div class="stat green"><div class="label">Total Sales</div><div class="value">${fmt(totalSales)}</div></div>
+      <div class="stat orange"><div class="label">Gross Profit</div><div class="value">${fmt(totalProfit)}</div></div>
+      <div class="stat"><div class="label">Purchases</div><div class="value">${fmt(totalPurchases)}</div></div>
+      <div class="stat red"><div class="label">Expenses</div><div class="value">${fmt(totalExpenses)}</div></div>
+      <div class="stat green"><div class="label">Udhaar Payments</div><div class="value">${fmt(totalPayments)}</div></div>
+    </div>
+    <div class="stat green" style="margin-bottom:12px;">
+      <div class="label">Net Profit</div><div class="value">${fmt(netProfit)}</div>
+    </div>`;
+  if (!dates.length) html += '<div class="empty">No sales in this period.</div>';
+  else {
+    html += '<table><thead><tr><th>Date</th><th>Sales</th><th>Profit</th></tr></thead><tbody>';
+    dates.forEach(d => { html += `<tr><td>${d}</td><td>${fmt(byDate[d].sales)}</td><td>${fmt(byDate[d].profit)}</td></tr>`; });
+    html += '</tbody></table>';
+  }
+  document.getElementById('reportContent').innerHTML = html;
+}
+
+function loadShopInfo() {
+  document.getElementById('shopName').value = DB.shopInfo.name || '';
+  document.getElementById('shopAddress').value = DB.shopInfo.address || '';
+  document.getElementById('shopPhone').value = DB.shopInfo.phone || '';
+}
+function saveShopInfo() {
+  DB.shopInfo.name = document.getElementById('shopName').value.trim();
+  DB.shopInfo.address = document.getElementById('shopAddress').value.trim();
+  DB.shopInfo.phone = document.getElementById('shopPhone').value.trim();
+  save();
+  toast('Shop info saved ✅');
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'shop-backup-' + today() + '.json';
+  a.click(); URL.revokeObjectURL(url);
+  toast('Backup downloaded ✅');
+}
+function importData(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.products) throw new Error('Invalid file');
+      if (!confirm('This will REPLACE all data. Continue?')) return;
+      DB = data;
+      DB.products = DB.products || [];
+      DB.purchases = DB.purchases || [];
+      DB.sales = DB.sales || [];
+      DB.expenses = DB.expenses || [];
+      DB.customers = DB.customers || [];
+      DB.payments = DB.payments || [];
+      DB.shopInfo = DB.shopInfo || { name: '', address: '', phone: '' };
+      save();
+      renderDashboard(); renderProducts(); renderPurchases(); renderSales(); renderCustomers(); renderExpenses();
+      refreshCustomerDropdown();
+      toast('Data restored ✅');
+    } catch(err) { alert('Invalid backup file'); }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
+function resetData() {
+  if (!confirm('Delete ALL data permanently?')) return;
+  if (!confirm('Are you REALLY sure?')) return;
+  DB = { products: [], purchases: [], sales: [], expenses: [], customers: [], payments: [], shopInfo: { name: '', address: '', phone: '' } };
+  save();
+  renderDashboard(); renderProducts(); renderPurchases(); renderSales(); renderCustomers(); renderExpenses();
+  refreshCustomerDropdown();
+  toast('All data cleared');
+}
+
+let codeReader = null;
+let scannerTargetId = null;
+let scanning = false;
+
+async function openScanner(targetId) {
+  scannerTargetId = targetId;
+  if (location.protocol === 'file:') {
+    alert('Camera needs HTTPS. Upload to Netlify Drop (app.netlify.com/drop) and open the https:// link.');
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert('Camera not supported. Try Android Chrome.');
+    return;
+  }
+  if (typeof ZXing === 'undefined' || !ZXing.BrowserMultiFormatReader) {
+    alert('Barcode library failed to load. Check internet and reload.');
+    return;
+  }
+  document.getElementById('scannerModal').classList.add('show');
+  document.getElementById('scannerStatus').textContent = 'Starting camera…';
+  try {
+    codeReader = new ZXing.BrowserMultiFormatReader();
+    scanning = true;
+    await codeReader.decodeFromConstraints(
+      { video: { facingMode: { ideal: 'environment' } } },
+      document.getElementById('scannerVideo'),
+      (result, error, controls) => {
+        if (!scanning) return;
+        if (result) {
+          const text = result.getText();
+          handleScannedCode(text);
+          controls.stop();
+          scanning = false;
+        }
+      }
+    );
+    document.getElementById('scannerStatus').textContent = 'Point camera at barcode';
+  } catch (err) {
+    document.getElementById('scannerStatus').textContent = 'Camera error: ' + (err.message || err);
+    toast('Camera permission denied');
+  }
+}
+function closeScanner() {
+  scanning = false;
+  try { if (codeReader) codeReader.reset(); } catch(e) {}
+  document.getElementById('scannerModal').classList.remove('show');
+  const video = document.getElementById('scannerVideo');
+  if (video.srcObject) {
+    video.srcObject.getTracks().forEach(t => t.stop());
+    video.srcObject = null;
+  }
+}
+function handleScannedCode(code) {
+  closeScanner();
+  toast('Scanned: ' + code);
+  if (scannerTargetId === 'pCode') {
+    document.getElementById('pCode').value = code;
+    return;
+  }
+  const product = DB.products.find(p => p.code === code);
+  const select = document.getElementById(scannerTargetId);
+  if (product) {
+    select.value = product.id;
+    select.dispatchEvent(new Event('change'));
+    toast('Selected: ' + product.name);
+  } else if (scannerTargetId === 'purProduct' || scannerTargetId === 'saleProduct') {
+    if (confirm('Barcode "' + code + '" not found. Add as new product?')) {
+      document.querySelector('nav button[data-tab="products"]').click();
+      document.getElementById('pCode').value = code;
+      document.getElementById('pName').focus();
+    }
+  }
+}
+
+load();
+renderDashboard();
+refreshProductDropdowns();
+refreshCustomerDropdown();
+loadShopInfo();
+</script>
+</body>
+</html>
