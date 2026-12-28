@@ -50,7 +50,7 @@
   .badge.credit{background:#fff3cd;color:#856404}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .row-with-scan{display:flex;gap:6px;align-items:flex-start}
-  .row-with-scan>*:first-child{flex:1}
+  .row-with-scan>*:first-child{flex:1;min-width:0}
   .row-with-scan button{flex:0 0 auto;padding:10px 14px;margin:4px 0;width:auto}
   .item-line{display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid #e5e5e5;border-radius:8px;margin-bottom:6px;gap:8px}
   .item-line .info{flex:1;font-size:.82rem;min-width:0}
@@ -63,9 +63,10 @@
   .tabs-small{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
   .tabs-small button{padding:6px 12px;border:1px solid #ccc;background:#fff;border-radius:20px;font-size:.75rem;cursor:pointer}
   .tabs-small button.active{background:#2a5298;color:#fff;border-color:#2a5298}
-  .picker{position:relative;margin:4px 0}
-  .picker input{margin:0}
-  .picker-list{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #ccc;border-radius:8px;max-height:220px;overflow-y:auto;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,.15);display:none}
+  /* Picker */
+  .picker{position:relative;margin:4px 0;flex:1;min-width:0}
+  .picker input{margin:0;width:100%}
+  .picker-list{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #999;border-radius:8px;max-height:220px;overflow-y:auto;z-index:999;box-shadow:0 6px 16px rgba(0,0,0,.25);display:none}
   .picker-list.show{display:block}
   .picker-item{padding:9px;border-bottom:1px solid #eee;cursor:pointer;font-size:.8rem}
   .picker-item:hover,.picker-item:active{background:#f0f7ff}
@@ -74,19 +75,20 @@
   #photoPreviewWrap{display:none;align-items:center;gap:10px;margin:6px 0}
   #photoPreviewWrap img{width:65px;height:65px;object-fit:cover;border-radius:8px;border:1px solid #ddd}
   #photoPreviewWrap .remove{background:#eb3349;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:.75rem;width:auto}
-  #scannerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:600;flex-direction:column;align-items:center;justify-content:center}
+  /* Scanner modal - fixed close button at top right */
+  #scannerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:600;flex-direction:column;align-items:center;justify-content:center;padding:12px}
   #scannerModal.show{display:flex}
-  #scannerModal h3{color:#fff;font-size:.9rem;margin-bottom:10px}
-  #scannerVideoWrap{position:relative;width:100%;max-width:460px}
-  #scannerVideoWrap video{width:100%;border-radius:10px}
+  #scannerModal h3{color:#fff;font-size:.9rem;margin-bottom:8px;text-align:center}
+  #scannerVideoWrap{position:relative;width:100%;max-width:460px;max-height:65vh;overflow:hidden;border-radius:10px;background:#000}
+  #scannerVideoWrap video{width:100%;max-height:65vh;object-fit:contain;display:block;border-radius:10px}
   #scannerVideoWrap .scan-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80%;height:40%;border:3px solid #38ef7d;border-radius:8px;box-shadow:0 0 0 9999px rgba(0,0,0,.45)}
-  #scannerStatus{color:#ffd200;font-size:.78rem;margin-top:10px;text-align:center;padding:0 12px}
-  #scannerModal button.close{margin-top:14px;background:#eb3349;color:#fff;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-weight:bold;width:auto}
+  #scannerStatus{color:#ffd200;font-size:.78rem;margin-top:8px;text-align:center;padding:0 12px}
+  #scannerModal button.close{position:fixed;top:14px;right:14px;background:#eb3349;color:#fff;border:none;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:bold;width:auto;z-index:610;margin:0;font-size:.85rem}
   #lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:700;align-items:center;justify-content:center}
   #lightbox.show{display:flex}
   #lightbox img{max-width:92%;max-height:88%;border-radius:10px}
   #lightbox .close{position:absolute;top:16px;right:20px;color:#fff;font-size:2rem;background:none;border:none;cursor:pointer}
-  /* Invoice & Rate List screens */
+  /* Print screen */
   #printScreen{display:none;position:fixed;inset:0;background:#e0e0e0;z-index:500;overflow-y:auto;overflow-x:hidden;padding:12px;-webkit-overflow-scrolling:touch}
   #printScreen.show{display:block}
   #printScreen .toolbar{max-width:780px;margin:0 auto 10px;display:flex;gap:8px;justify-content:flex-end}
@@ -139,7 +141,6 @@
   <button data-tab="backup">💾 Backup</button>
 </nav>
 <main>
-  <!-- DASHBOARD -->
   <section id="dashboard" class="active">
     <div class="alert-box" id="lowStockAlert" style="display:none"></div>
     <div class="card">
@@ -160,7 +161,6 @@
     <div class="card"><h2>⚠️ Low Stock Items</h2><div id="lowStockList"></div></div>
   </section>
 
-  <!-- PRODUCTS -->
   <section id="products">
     <div class="card">
       <h2>➕ Add Product</h2>
@@ -193,14 +193,13 @@
     </div>
   </section>
 
-  <!-- PURCHASE -->
   <section id="purchase">
     <div class="card">
       <h2>🛒 Add Purchase</h2>
       <label style="font-size:.78rem">Product (search or scan)</label>
       <div class="row-with-scan">
-        <div class="picker">
-          <input id="purProductSearch" placeholder="Type to search..." autocomplete="off" oninput="filterPicker('pur')" onfocus="showPicker('pur')">
+        <div class="picker" onclick="event.stopPropagation()">
+          <input id="purProductSearch" placeholder="Type to search..." autocomplete="off" onfocus="showPicker('pur')" onclick="showPicker('pur')" oninput="filterPicker('pur')">
           <div class="picker-list" id="purPickerList"></div>
         </div>
         <button class="btn scan" onclick="openScanner('purProduct')">📷</button>
@@ -216,14 +215,13 @@
     <div class="card"><h2>📋 Purchase History</h2><div id="purchaseList"></div></div>
   </section>
 
-  <!-- SALE -->
   <section id="sale">
     <div class="card">
       <h2>💰 New Sale</h2>
       <label style="font-size:.78rem">Product (search or scan)</label>
       <div class="row-with-scan">
-        <div class="picker">
-          <input id="saleProductSearch" placeholder="Type to search..." autocomplete="off" oninput="filterPicker('sale')" onfocus="showPicker('sale')">
+        <div class="picker" onclick="event.stopPropagation()">
+          <input id="saleProductSearch" placeholder="Type to search..." autocomplete="off" onfocus="showPicker('sale')" onclick="showPicker('sale')" oninput="filterPicker('sale')">
           <div class="picker-list" id="salePickerList"></div>
         </div>
         <button class="btn scan" onclick="openScanner('saleProduct')">📷</button>
@@ -252,7 +250,6 @@
     <div class="card"><h2>📋 Today's Sales</h2><div id="saleList"></div></div>
   </section>
 
-  <!-- CUSTOMERS -->
   <section id="customers">
     <div class="card">
       <h2>➕ Add Customer</h2>
@@ -268,7 +265,6 @@
     </div>
   </section>
 
-  <!-- EXPENSES -->
   <section id="expenses">
     <div class="card">
       <h2>💸 Add Expense</h2>
@@ -280,7 +276,6 @@
     <div class="card"><h2>📋 Expense History</h2><div id="expenseList"></div></div>
   </section>
 
-  <!-- REPORTS -->
   <section id="reports">
     <div class="card">
       <h2>📈 Reports</h2>
@@ -294,7 +289,6 @@
     </div>
   </section>
 
-  <!-- BACKUP -->
   <section id="backup">
     <div class="card">
       <h2>🏪 Shop Info</h2>
@@ -337,7 +331,6 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// ===== DATA =====
 let DB={products:[],purchases:[],sales:[],expenses:[],customers:[],payments:[],shopInfo:{name:'',address:'',phone:''}};
 function load(){try{const r=localStorage.getItem('shopManagerDB');if(r)DB=JSON.parse(r)}catch(e){}
   DB.products=DB.products||[];DB.purchases=DB.purchases||[];DB.sales=DB.sales||[];DB.expenses=DB.expenses||[];
@@ -348,7 +341,6 @@ function today(){return new Date().toISOString().slice(0,10)}
 function fmt(n){return 'Rs '+(Number(n)||0).toLocaleString('en-PK',{maximumFractionDigits:0})}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 
-// ===== NAV =====
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
@@ -363,25 +355,35 @@ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()
   if(b.dataset.tab==='backup')loadShopInfo();
 }));
 
-// ===== PICKER =====
+/* ===== SEARCHABLE PICKER ===== */
 function filterPicker(mode){
   const inp=document.getElementById(mode+'ProductSearch');
   const hidden=document.getElementById(mode+'Product');
   const listEl=document.getElementById(mode+'PickerList');
   const q=(inp.value||'').toLowerCase().trim();
   const exact=DB.products.find(p=>p.code.toLowerCase()===q||p.name.toLowerCase()===q);
-  if(exact){hidden.value=exact.id;
+  if(exact){
+    hidden.value=exact.id;
     if(mode==='sale'){const pe=document.getElementById('salePrice');if(!pe.value)pe.value=exact.salePrice;updateSaleTotal()}
     else{const pe=document.getElementById('purPrice');if(!pe.value)pe.value=exact.purchasePrice}
-  } else if(q){hidden.value=''}
+  } else if(q){
+    hidden.value='';
+  }
   const list=DB.products.filter(p=>p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q)).slice(0,50);
-  listEl.innerHTML=list.length?list.map(p=>`
-    <div class="picker-item" onclick="selectPicker('${mode}','${p.id}')">
-      <div class="pname">${p.name} <span style="color:#666;font-weight:normal">(${p.code})</span></div>
-      <div class="pmeta">Stock: ${p.stock} · Buy: ${fmt(p.purchasePrice)} · Sell: ${fmt(p.salePrice)}</div>
-    </div>`).join(''):'<div class="picker-item" style="color:#999;text-align:center">No products found</div>';
+  if(!DB.products.length){
+    listEl.innerHTML='<div class="picker-item" style="color:#999;text-align:center">No products added yet</div>';
+  } else if(!list.length){
+    listEl.innerHTML='<div class="picker-item" style="color:#999;text-align:center">No matching product</div>';
+  } else {
+    listEl.innerHTML=list.map(p=>`
+      <div class="picker-item" onclick="selectPicker('${mode}','${p.id}')">
+        <div class="pname">${p.name} <span style="color:#666;font-weight:normal">(${p.code})</span></div>
+        <div class="pmeta">Stock: ${p.stock} · Buy: ${fmt(p.purchasePrice)} · Sell: ${fmt(p.salePrice)}</div>
+      </div>`).join('');
+  }
+  listEl.classList.add('show');
 }
-function showPicker(mode){filterPicker(mode);document.getElementById(mode+'PickerList').classList.add('show')}
+function showPicker(mode){filterPicker(mode)}
 function selectPicker(mode,id){
   const p=DB.products.find(x=>x.id===id);if(!p)return;
   document.getElementById(mode+'Product').value=id;
@@ -391,11 +393,11 @@ function selectPicker(mode,id){
   else{document.getElementById('purPrice').value=p.purchasePrice}
 }
 document.addEventListener('click',e=>{
-  if(!e.target.closest('.picker')&&!e.target.closest('button.scan'))
+  if(!e.target.closest('.picker'))
     document.querySelectorAll('.picker-list').forEach(x=>x.classList.remove('show'));
 });
 
-// ===== PHOTO =====
+/* ===== PHOTO ===== */
 let currentPhotoData=null;
 function handlePhoto(ev){
   const f=ev.target.files[0];if(!f)return;
@@ -413,7 +415,7 @@ function handlePhoto(ev){
 }
 function removePhoto(){currentPhotoData=null;document.getElementById('photoPreviewWrap').style.display='none'}
 
-// ===== PRODUCTS =====
+/* ===== PRODUCTS ===== */
 function nextProductCode(){
   const nums=DB.products.map(p=>(p.code||'').match(/(\d+)$/)).filter(m=>m).map(m=>parseInt(m[1]));
   const n=nums.length?Math.max(...nums)+1:1;
@@ -422,12 +424,24 @@ function nextProductCode(){
 function addProduct(){
   const name=document.getElementById('pName').value.trim();
   if(!name){toast('Enter product name');return}
-  const code=document.getElementById('pCode').value.trim()||nextProductCode();
+  const code=(document.getElementById('pCode').value.trim()||nextProductCode()).trim();
   const category=document.getElementById('pCategory').value.trim();
   const purchasePrice=parseFloat(document.getElementById('pPurchasePrice').value)||0;
   const salePrice=parseFloat(document.getElementById('pSalePrice').value)||0;
   const stock=parseFloat(document.getElementById('pStock').value)||0;
   const threshold=parseFloat(document.getElementById('pThreshold').value)||5;
+
+  // Duplicate barcode check
+  if(DB.products.some(p=>(p.code||'').toLowerCase()===code.toLowerCase())){
+    toast('❌ Ye barcode/code pehle se mojood hai!');
+    return;
+  }
+  // Duplicate name check
+  if(DB.products.some(p=>(p.name||'').toLowerCase()===name.toLowerCase())){
+    toast('❌ Ye product name pehle se mojood hai!');
+    return;
+  }
+
   DB.products.push({id:uid(),code,name,category,purchasePrice,salePrice,stock,threshold,photo:currentPhotoData});
   save();
   ['pName','pCode','pCategory','pPurchasePrice','pSalePrice','pStock','pThreshold'].forEach(id=>document.getElementById(id).value='');
@@ -452,7 +466,7 @@ function renderProducts(){
 function openLightbox(id){const p=DB.products.find(x=>x.id===id);if(!p||!p.photo)return;document.getElementById('lightboxImg').src=p.photo;document.getElementById('lightbox').classList.add('show')}
 function closeLightbox(){document.getElementById('lightbox').classList.remove('show')}
 
-// ===== PURCHASE =====
+/* ===== PURCHASE ===== */
 function addPurchase(){
   const pid=document.getElementById('purProduct').value;
   const qty=parseFloat(document.getElementById('purQty').value)||0;
@@ -477,7 +491,7 @@ function renderPurchases(){
     </div></div>`).join('');
 }
 
-// ===== CUSTOMERS =====
+/* ===== CUSTOMERS ===== */
 function refreshCustomerDropdown(){
   const sel=document.getElementById('saleCustomer');
   sel.innerHTML='<option value="">-- Walk-in (Cash) --</option>'+DB.customers.map(c=>`<option value="${c.id}">${c.name}${c.phone?' ('+c.phone+')':''}</option>`).join('');
@@ -546,7 +560,7 @@ function viewCustomerHistory(id){
   h+='</div>';d.innerHTML=h;d.style.display='block';
 }
 
-// ===== SALE =====
+/* ===== SALE ===== */
 function updateSaleTotal(){
   const qty=parseFloat(document.getElementById('saleQty').value)||0;
   const price=parseFloat(document.getElementById('salePrice').value)||0;
@@ -603,7 +617,7 @@ function renderSales(){
   }).join('');
 }
 
-// ===== INVOICE & RATE LIST (ek hi safe screen) =====
+/* ===== INVOICE & RATE LIST ===== */
 function openPrint(){document.getElementById('printScreen').classList.add('show');document.getElementById('printScreen').scrollTop=0}
 function closePrint(){document.getElementById('printScreen').classList.remove('show')}
 function showInvoice(saleId){
@@ -657,7 +671,7 @@ function showRateList(){
   openPrint();
 }
 
-// ===== EXPENSES =====
+/* ===== EXPENSES ===== */
 function addExpense(){
   const title=document.getElementById('expTitle').value.trim();
   const amount=parseFloat(document.getElementById('expAmount').value)||0;
@@ -677,7 +691,7 @@ function renderExpenses(){
 }
 function deleteExpense(id){if(!confirm('Delete expense?'))return;DB.expenses=DB.expenses.filter(e=>e.id!==id);save();renderExpenses()}
 
-// ===== DASHBOARD =====
+/* ===== DASHBOARD ===== */
 function renderDashboard(){
   const t=today();
   const ts=DB.sales.filter(s=>s.date===t).reduce((a,s)=>a+s.total,0);
@@ -705,7 +719,7 @@ function renderDashboard(){
   lc.innerHTML=ls.length?ls.map(p=>`<div class="item-line"><div class="info"><b>${p.name}</b> (${p.code})<small class="low-stock">Stock: ${p.stock} (threshold: ${p.threshold})</small></div></div>`).join(''):'<div class="empty">All stock OK ✅</div>';
 }
 
-// ===== REPORTS =====
+/* ===== REPORTS ===== */
 let reportRange='today';
 function setReportRange(r,b){reportRange=r;document.querySelectorAll('#reports .tabs-small button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderReport()}
 function inRange(ds,r){
@@ -742,7 +756,7 @@ function renderReport(){
   document.getElementById('reportContent').innerHTML=h;
 }
 
-// ===== SHOP INFO / BACKUP =====
+/* ===== SHOP INFO / BACKUP ===== */
 function loadShopInfo(){document.getElementById('shopName').value=DB.shopInfo.name||'';document.getElementById('shopAddress').value=DB.shopInfo.address||'';document.getElementById('shopPhone').value=DB.shopInfo.phone||''}
 function saveShopInfo(){
   DB.shopInfo.name=document.getElementById('shopName').value.trim();
@@ -778,8 +792,8 @@ function resetData(){
   refreshCustomerDropdown();toast('All data cleared');
 }
 
-// ===== BARCODE SCANNER =====
-let nativeDetector=null,videoStream=null,scanLoopId=null,scannerTargetId=null,zxingReader=null,zxingActive=false;
+/* ===== BARCODE SCANNER ===== */
+let nativeDetector=null,videoStream=null,scanLoopId=null,scannerTargetId=null;
 async function openScanner(targetId){
   scannerTargetId=targetId;
   if(location.protocol==='file:'){alert('Camera needs HTTPS. Open the GitHub Pages link.');return}
@@ -832,14 +846,12 @@ function handleScannedCode(code){
   toast('Selected: '+p.name);
 }
 
-// ===== SERVICE WORKER =====
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('./sw.js').then(()=>console.log('SW ✅')).catch(e=>console.log('SW err',e));
   });
 }
 
-// ===== INIT =====
 load();renderDashboard();refreshCustomerDropdown();loadShopInfo();updateSaleTotal();
 </script>
 </body>
