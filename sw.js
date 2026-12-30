@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shop-manager-v9';
+const CACHE_NAME = 'shop-manager-v10';
 const ASSETS = ['./','./index.html','https://unpkg.com/@zxing/library@0.20.0/umd/index.min.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS).catch(()=>{})));
