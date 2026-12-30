@@ -324,6 +324,217 @@ Udhaar / اُدھار: <b id="dueDisplay" style="color:#eb3349">Rs 0</b>
 <button class="print" onclick="window.print()">🖨️ Print / Save PDF</button>
 <button class="close" onclick="closePrint()">✕ Close</button>
 </div>
+<de;color:#11998e;border-radius:6px;font-weight:bold;transform:rotate(-4deg);font-size:.75rem}
+#printPaper .due-stamp{display:inline-block;padding:2px 10px;border:2px solid #eb3349;color:#eb3349;border-radius:6px;font-weight:bold;transform:rotate(-4deg);font-size:.75rem}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:800;align-items:center;justify-content:center;padding:14px}
+.modal.show{display:flex}
+.modal-content{background:#fff;border-radius:12px;padding:16px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto}
+.modal-content h3{margin-bottom:10px;color:#1e3c72;font-size:1rem}
+.modal-content .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modal-content .btn-row{display:flex;gap:8px;margin-top:10px}
+.modal-content .btn-row button{flex:1}
+@media print{
+body *{visibility:hidden}
+#printPaper,#printPaper *{visibility:visible}
+#printPaper{position:absolute;left:0;top:0;box-shadow:none;margin:0;padding:15px;max-width:100%}
+#printScreen{padding:0;background:#fff}
+#printScreen .toolbar,#printScreen .pdf-tip{display:none}
+nav,header,main,.toast{display:none!important}
+}
+@media(max-width:400px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>📱 Shop Manager</h1>
+<p>Mobile Accessories — موبائل لوازمات</p>
+</header>
+<nav>
+<button data-tab="dashboard" class="active">📊 Dashboard</button>
+<button data-tab="products">📦 Products</button>
+<button data-tab="purchase">🛒 Purchase</button>
+<button data-tab="sale">💰 Sale</button>
+<button data-tab="customers">👥 Customers</button>
+<button data-tab="expenses">💸 Expenses</button>
+<button data-tab="reports">📈 Reports</button>
+<button data-tab="backup">💾 Backup</button>
+</nav>
+<main>
+<section id="dashboard" class="active">
+<div class="alert-box" id="lowStockAlert" style="display:none"></div>
+<div class="card">
+<h2>📊 Dashboard</h2>
+<div class="grid">
+<div class="stat green"><div class="label">Today Sales</div><div class="value" id="dTodaySales">Rs 0</div></div>
+<div class="stat orange"><div class="label">Today Profit</div><div class="value" id="dTodayProfit">Rs 0</div></div>
+<div class="stat"><div class="label">Today Purchases</div><div class="value" id="dTodayPurchase">Rs 0</div></div>
+<div class="stat"><div class="label">Stock Value</div><div class="value" id="dStockValue">Rs 0</div></div>
+<div class="stat green"><div class="label">Total Sales</div><div class="value" id="dTotalSales">Rs 0</div></div>
+<div class="stat orange"><div class="label">Total Profit</div><div class="value" id="dTotalProfit">Rs 0</div></div>
+<div class="stat"><div class="label">Total Products</div><div class="value" id="dTotalProducts">0</div></div>
+<div class="stat red"><div class="label">Low Stock</div><div class="value" id="dLowStockCount">0</div></div>
+<div class="stat red"><div class="label">Total Udhaar</div><div class="value" id="dTotalUdhaar">Rs 0</div></div>
+<div class="stat orange"><div class="label">Total Customers</div><div class="value" id="dTotalCustomers">0</div></div>
+</div>
+</div>
+<div class="card"><h2>⚠️ Low Stock Items</h2><div id="lowStockList"></div></div>
+</section>
+<section id="products">
+<div class="card">
+<h2>➕ Add Product</h2>
+<input id="pName" placeholder="Product Name / نام">
+<div class="row-with-scan">
+<input id="pCode" placeholder="Product Code / بارکوڈ">
+<button class="btn scan" onclick="openScanner('pCode')">📷</button>
+</div>
+<input id="pCategory" placeholder="Category / کیٹیگری">
+<div class="row">
+<input id="pPurchasePrice" type="number" placeholder="Purchase Price">
+<input id="pSalePrice" type="number" placeholder="Sale Price">
+</div>
+<div class="row">
+<input id="pStock" type="number" placeholder="Opening Stock">
+<input id="pThreshold" type="number" placeholder="Low Stock Alert (e.g. 5)">
+</div>
+<button class="btn photo" onclick="document.getElementById('pPhotoInput').click()">📸 Take Photo / تصویر</button>
+<input type="file" id="pPhotoInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto(event)">
+<div id="photoPreviewWrap"><img id="photoPreview" alt=""><button class="remove" onclick="removePhoto()">✕ Remove</button></div>
+<button class="btn" onclick="addProduct()">Save Product</button>
+</div>
+<div class="card">
+<h2>📦 Products <button class="btn invoice small" onclick="showRateList()">🖨️ Rate List</button></h2>
+<input id="searchProduct" placeholder="🔍 Search..." oninput="renderProducts()">
+<div id="productsList" style="margin-top:8px"></div>
+</div>
+</section>
+<section id="purchase">
+<div class="card">
+<h2>🛒 Add Purchase</h2>
+<label style="font-size:.78rem">Product (search or scan)</label>
+<div class="row-with-scan">
+<div class="picker" onclick="event.stopPropagation()">
+<input id="purProductSearch" placeholder="Type to search..." autocomplete="off" onfocus="showPicker('pur')" onclick="showPicker('pur')" oninput="filterPicker('pur')">
+<div class="picker-list" id="purPickerList"></div>
+</div>
+<button class="btn scan" onclick="openScanner('purProduct')">📷</button>
+</div>
+<input type="hidden" id="purProduct">
+<div class="row">
+<input id="purQty" type="number" placeholder="Quantity">
+<input id="purPrice" type="number" placeholder="Purchase Price">
+</div>
+<input id="purNote" placeholder="Note (optional)">
+<button class="btn green" onclick="addPurchase()">Add Stock</button>
+</div>
+<div class="card"><h2>📋 Purchase History</h2><div id="purchaseList"></div></div>
+</section>
+<section id="sale">
+<div class="card">
+<h2>💰 New Sale</h2>
+<label style="font-size:.78rem">Product (search or scan)</label>
+<div class="row-with-scan">
+<div class="picker" onclick="event.stopPropagation()">
+<input id="saleProductSearch" placeholder="Type to search..." autocomplete="off" onfocus="showPicker('sale')" onclick="showPicker('sale')" oninput="filterPicker('sale')">
+<div class="picker-list" id="salePickerList"></div>
+</div>
+<button class="btn scan" onclick="openScanner('saleProduct')">📷</button>
+</div>
+<input type="hidden" id="saleProduct">
+<div class="row">
+<input id="saleQty" type="number" placeholder="Quantity" value="1" oninput="updateSaleTotal()">
+<input id="salePrice" type="number" placeholder="Sale Price" oninput="updateSaleTotal()">
+</div>
+<input id="saleDiscount" type="number" placeholder="Discount (Rs)" value="0" oninput="updateSaleTotal()">
+<div style="background:#e8f5e9;border:2px solid #11998e;border-radius:8px;padding:8px;margin:6px 0;text-align:center">
+<div style="font-size:.72rem;color:#555">Total / کل رقم</div>
+<div id="saleTotalDisplay" style="font-size:1.2rem;font-weight:bold;color:#11998e">Rs 0</div>
+</div>
+<label style="font-size:.78rem">Customer (optional)</label>
+<select id="saleCustomer"><option value="">-- Walk-in (Cash) --</option></select>
+<div id="creditFields" style="display:none;margin-top:4px">
+<label style="font-size:.78rem;color:#856404;font-weight:bold">💳 Credit Sale (Udhaar)</label>
+<input id="salePaid" type="number" placeholder="Paid Now (Rs)" value="0" oninput="updateSaleTotal()">
+<div style="background:#fff3cd;border:1px solid #ffc107;border-radius:6px;padding:6px;margin-top:4px;text-align:center;font-size:.82rem">
+Udhaar / اُدھار: <b id="dueDisplay" style="color:#eb3349">Rs 0</b>
+</div>
+</div>
+<button class="btn green" onclick="addSale()">Complete Sale</button>
+</div>
+<div class="card"><h2>📋 Today's Sales</h2><div id="saleList"></div></div>
+</section>
+<section id="customers">
+<div class="card">
+<h2>➕ Add Customer</h2>
+<input id="cName" placeholder="Customer Name">
+<input id="cPhone" placeholder="Phone">
+<input id="cAddress" placeholder="Address (optional)">
+<button class="btn" onclick="addCustomer()">Save Customer</button>
+</div>
+<div class="card">
+<h2>👥 Customers & Udhaar</h2>
+<input id="searchCustomer" placeholder="🔍 Search customer" oninput="renderCustomers()">
+<div id="customersList" style="margin-top:8px"></div>
+</div>
+</section>
+<section id="expenses">
+<div class="card">
+<h2>💸 Add Expense</h2>
+<input id="expTitle" placeholder="Expense Title">
+<input id="expAmount" type="number" placeholder="Amount (Rs)">
+<input id="expNote" placeholder="Note (optional)">
+<button class="btn red" onclick="addExpense()">Add Expense</button>
+</div>
+<div class="card"><h2>📋 Expense History</h2><div id="expenseList"></div></div>
+</section>
+<section id="reports">
+<div class="card">
+<h2>📈 Reports</h2>
+<div class="tabs-small">
+<button class="active" onclick="setReportRange('today', this)">Today</button>
+<button onclick="setReportRange('week', this)">7 Days</button>
+<button onclick="setReportRange('month', this)">This Month</button>
+<button onclick="setReportRange('all', this)">All Time</button>
+</div>
+<div id="reportContent"></div>
+</div>
+</section>
+<section id="backup">
+<div class="card">
+<h2>🏪 Shop Info</h2>
+<input id="shopName" placeholder="Shop Name">
+<input id="shopAddress" placeholder="Address">
+<input id="shopPhone" placeholder="Phone">
+<button class="btn" onclick="saveShopInfo()">Save Shop Info</button>
+</div>
+<div class="card">
+<h2>💾 Backup & Restore</h2>
+<button class="btn green" onclick="exportData()">⬇️ Export Backup</button>
+<label style="display:block;margin-top:8px;font-size:.82rem">Import Backup:</label>
+<input type="file" id="importFile" accept=".json" onchange="importData(event)">
+<hr style="margin:12px 0">
+<button class="btn red" onclick="resetData()">🗑️ Reset All Data</button>
+</div>
+</section>
+</main>
+
+<div id="scannerModal">
+<h3>📷 Scan Barcode</h3>
+<div id="scannerVideoWrap">
+<video id="scannerVideo" playsinline muted></video>
+<div class="scan-frame"></div>
+</div>
+<div id="scannerStatus">Starting camera…</div>
+<button class="close" onclick="closeScanner()">✕ Close</button>
+</div>
+<div id="lightbox" onclick="closeLightbox()">
+<button class="close" onclick="closeLightbox()">×</button>
+<img id="lightboxImg" alt="">
+</div>
+<div id="printScreen">
+<div class="toolbar">
+<button class="print" onclick="window.print()">🖨️ Print / Save PDF</button>
+<button class="close" onclick="closePrint()">✕ Close</button>
+</div>
 <dntPaper .inv-foot{margin-top:18px;text-align:center;font-size:.72rem;color:#666;border-top:1px dashed #aaa;padding-top:10px}
   #printPaper .paid-stamp{display:inline-block;padding:2px 10px;border:2px solid #11998e;color:#11998e;border-radius:6px;font-weight:bold;transform:rotate(-4deg);font-size:.75rem}
   #printPaper .due-stamp{display:inline-block;padding:2px 10px;border:2px solid #eb3349;color:#eb3349;border-radius:6px;font-weight:bold;transform:rotate(-4deg);font-size:.75rem}
