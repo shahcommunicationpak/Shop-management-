@@ -37,6 +37,7 @@
   button.btn.green{background:#11998e}
   button.btn.red{background:#eb3349}
   button.btn.small{width:auto;padding:6px 10px;font-size:.75rem;margin:2px}
+  button.btn.edit{background:#f7971e;color:#222}
   button.btn.scan{background:#6a1b9a}
   button.btn.photo{background:#00838f}
   button.btn.invoice{background:#00695c}
@@ -56,6 +57,7 @@
   .item-line .info{flex:1;font-size:.82rem;min-width:0}
   .item-line .info small{color:#666;display:block}
   .item-line img.thumb{width:44px;height:44px;object-fit:cover;border-radius:6px;cursor:pointer;border:1px solid #ddd}
+  .item-line .btns{display:flex;flex-direction:column;gap:2px}
   .empty{text-align:center;padding:18px;color:#999;font-size:.82rem}
   .alert-box{background:#fff3cd;border-left:4px solid #ffc107;padding:10px;border-radius:6px;margin-bottom:10px;font-size:.82rem}
   .toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 20px;border-radius:25px;font-size:.82rem;opacity:0;transition:.3s;z-index:900;max-width:90%;text-align:center}
@@ -63,11 +65,12 @@
   .tabs-small{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
   .tabs-small button{padding:6px 12px;border:1px solid #ccc;background:#fff;border-radius:20px;font-size:.75rem;cursor:pointer}
   .tabs-small button.active{background:#2a5298;color:#fff;border-color:#2a5298}
-  /* Picker */
   .picker{position:relative;margin:4px 0;flex:1;min-width:0}
   .picker input{margin:0;width:100%}
-  .picker-list{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #999;border-radius:8px;max-height:220px;overflow-y:auto;z-index:999;box-shadow:0 6px 16px rgba(0,0,0,.25);display:none}
+  .picker-list{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #999;border-radius:8px;max-height:280px;overflow-y:auto;z-index:999;box-shadow:0 6px 16px rgba(0,0,0,.25);display:none}
   .picker-list.show{display:block}
+  .picker-cat-row{padding:6px;background:#f5f8ff;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:2}
+  .picker-cat-row select{margin:0;padding:6px;font-size:.78rem;width:100%}
   .picker-item{padding:9px;border-bottom:1px solid #eee;cursor:pointer;font-size:.8rem}
   .picker-item:hover,.picker-item:active{background:#f0f7ff}
   .picker-item .pname{font-weight:bold}
@@ -75,7 +78,6 @@
   #photoPreviewWrap{display:none;align-items:center;gap:10px;margin:6px 0}
   #photoPreviewWrap img{width:65px;height:65px;object-fit:cover;border-radius:8px;border:1px solid #ddd}
   #photoPreviewWrap .remove{background:#eb3349;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:.75rem;width:auto}
-  /* Scanner modal - fixed close button at top right */
   #scannerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:600;flex-direction:column;align-items:center;justify-content:center;padding:12px}
   #scannerModal.show{display:flex}
   #scannerModal h3{color:#fff;font-size:.9rem;margin-bottom:8px;text-align:center}
@@ -88,13 +90,13 @@
   #lightbox.show{display:flex}
   #lightbox img{max-width:92%;max-height:88%;border-radius:10px}
   #lightbox .close{position:absolute;top:16px;right:20px;color:#fff;font-size:2rem;background:none;border:none;cursor:pointer}
-  /* Print screen */
   #printScreen{display:none;position:fixed;inset:0;background:#e0e0e0;z-index:500;overflow-y:auto;overflow-x:hidden;padding:12px;-webkit-overflow-scrolling:touch}
   #printScreen.show{display:block}
   #printScreen .toolbar{max-width:780px;margin:0 auto 10px;display:flex;gap:8px;justify-content:flex-end}
   #printScreen .toolbar button{padding:10px 16px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-size:.8rem;width:auto}
   #printScreen .toolbar .print{background:#2a5298;color:#fff}
   #printScreen .toolbar .close{background:#eb3349;color:#fff}
+  #printScreen .pdf-tip{max-width:780px;margin:0 auto 8px;padding:8px;background:#e3f2fd;border-radius:6px;font-size:.75rem;color:#1565c0;text-align:center}
   #printPaper{background:#fff;max-width:780px;margin:0 auto;padding:20px 16px;box-shadow:0 4px 20px rgba(0,0,0,.15);color:#111;overflow-wrap:break-word}
   #printPaper .inv-head{display:flex;flex-direction:column;gap:8px;border-bottom:3px solid #1e3c72;padding-bottom:10px;margin-bottom:12px}
   #printPaper .shop-name{font-size:1.15rem;font-weight:bold;color:#1e3c72}
@@ -114,6 +116,194 @@
   #printPaper .inv-foot{margin-top:18px;text-align:center;font-size:.72rem;color:#666;border-top:1px dashed #aaa;padding-top:10px}
   #printPaper .paid-stamp{display:inline-block;padding:2px 10px;border:2px solid #11998e;color:#11998e;border-radius:6px;font-weight:bold;transform:rotate(-4deg);font-size:.75rem}
   #printPaper .due-stamp{display:inline-block;padding:2px 10px;border:2px solid #eb3349;color:#eb3349;border-radius:6px;font-weight:bold;transform:rotate(-4deg);font-size:.75rem}
+  /* Modal for edit */
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:800;align-items:center;justify-content:center;padding:14px}
+  .modal.show{display:flex}
+  .modal-content{background:#fff;border-radius:12px;padding:16px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto}
+  .modal-content h3{margin-bottom:10px;color:#1e3c72;font-size:1rem}
+  .modal-content .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .modal-content .btn-row{display:flex;gap:8px;margin-top:10px}
+  .modal-content .btn-row button{flex:1}
+  @media print{
+    body *{visibility:hidden}
+    #printPaper,#printPaper *{visibility:visible}
+    #printPaper{position:absolute;left:0;top:0;box-shadow:none;margin:0;padding:15px;max-width:100%}
+    #printScreen{padding:0;background:#fff}
+    #printScreen .toolbar,#printScreen .pdf-tip{display:none}
+    nav,header,main,.toast{display:none!important}
+  }
+  @media(max-width:400px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📱 Shop Manager</h1>
+  <p>Mobile Accessories — موبائل لوازمات</p>
+</header>
+<nav>
+  <button data-tab="dashboard" class="active">📊 Dashboard</button>
+  <button data-tab="products">📦 Products</button>
+  <button data-tab="purchase">🛒 Purchase</button>
+  <button data-tab="sale">💰 Sale</button>
+  <button data-tab="customers">👥 Customers</button>
+  <button data-tab="expenses">💸 Expenses</button>
+  <button data-tab="reports">📈 Reports</button>
+  <button data-tab="backup">💾 Backup</button>
+</nav>
+<main>
+  <section id="dashboard" class="active">
+    <div class="alert-box" id="lowStockAlert" style="display:none"></div>
+    <div class="card">
+      <h2>📊 Dashboard</h2>
+      <div class="grid">
+        <div class="stat green"><div class="label">Today Sales</div><div class="value" id="dTodaySales">Rs 0</div></div>
+        <div class="stat orange"><div class="label">Today Profit</div><div class="value" id="dTodayProfit">Rs 0</div></div>
+        <div class="stat"><div class="label">Today Purchases</div><div class="value" id="dTodayPurchase">Rs 0</div></div>
+        <div class="stat"><div class="label">Stock Value</div><div class="value" id="dStockValue">Rs 0</div></div>
+        <div class="stat green"><div class="label">Total Sales</div><div class="value" id="dTotalSales">Rs 0</div></div>
+        <div class="stat orange"><div class="label">Total Profit</div><div class="value" id="dTotalProfit">Rs 0</div></div>
+        <div class="stat"><div class="label">Total Products</div><div class="value" id="dTotalProducts">0</div></div>
+        <div class="stat red"><div class="label">Low Stock</div><div class="value" id="dLowStockCount">0</div></div>
+        <div class="stat red"><div class="label">Total Udhaar</div><div class="value" id="dTotalUdhaar">Rs 0</div></div>
+        <div class="stat orange"><div class="label">Total Customers</div><div class="value" id="dTotalCustomers">0</div></div>
+      </div>
+    </div>
+    <div class="card"><h2>⚠️ Low Stock Items</h2><div id="lowStockList"></div></div>
+  </section>
+
+  <section id="products">
+    <div class="card">
+      <h2>➕ Add Product</h2>
+      <input id="pName" placeholder="Product Name / نام">
+      <div class="row-with-scan">
+        <input id="pCode" placeholder="Product Code / بارکوڈ">
+        <button class="btn scan" onclick="openScanner('pCode')">📷</button>
+      </div>
+      <input id="pCategory" placeholder="Category / کیٹیگری">
+      <div class="row">
+        <input id="pPurchasePrice" type="number" placeholder="Purchase Price">
+        <input id="pSalePrice" type="number" placeholder="Sale Price">
+      </div>
+      <div class="row">
+        <input id="pStock" type="number" placeholder="Opening Stock">
+        <input id="pThreshold" type="number" placeholder="Low Stock Alert (e.g. 5)">
+      </div>
+      <button class="btn photo" onclick="document.getElementById('pPhotoInput').click()">📸 Take Photo / تصویر</button>
+      <input type="file" id="pPhotoInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto(event)">
+      <div id="photoPreviewWrap">
+        <img id="photoPreview" alt="">
+        <button class="remove" onclick="removePhoto()">✕ Remove</button>
+      </div>
+      <button class="btn" onclick="addProduct()">Save Product</button>
+    </div>
+    <div class="card">
+      <h2>📦 Products <button class="btn invoice small" onclick="showRateList()">🖨️ Rate List</button></h2>
+      <input id="searchProduct" placeholder="🔍 Search..." oninput="renderProducts()">
+      <div id="productsList" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section id="purchase">
+    <div class="card">
+      <h2>🛒 Add Purchase</h2>
+      <label style="font-size:.78rem">Product (search or scan)</label>
+      <div class="row-with-scan">
+        <div class="picker" onclick="event.stopPropagation()">
+          <input id="purProductSearch" placeholder="Type to search..." autocomplete="off" onfocus="showPicker('pur')" onclick="showPicker('pur')" oninput="filterPicker('pur')">
+          <div class="picker-list" id="purPickerList"></div>
+        </div>
+        <button class="btn scan" onclick="openScanner('purProduct')">📷</button>
+      </div>
+      <input type="hidden" id="purProduct">
+      <div class="row">
+        <input id="purQty" type="number" placeholder="Quantity">
+        <input id="purPrice" type="number" placeholder="Purchase Price">
+      </div>
+      <input id="purNote" placeholder="Note (optional)">
+      <button class="btn green" onclick="addPurchase()">Add Stock</button>
+    </div>
+    <div class="card"><h2>📋 Purchase History</h2><div id="purchaseList"></div></div>
+  </section>
+
+  <section id="sale">
+    <div class="card">
+      <h2>💰 New Sale</h2>
+      <label style="font-size:.78rem">Product (search or scan)</label>
+      <div class="row-with-scan">
+        <div class="picker" onclick="event.stopPropagation()">
+          <input id="saleProductSearch" placeholder="Type to search..." autocomplete="off" onfocus="showPicker('sale')" onclick="showPicker('sale')" oninput="filterPicker('sale')">
+          <div class="picker-list" id="salePickerList"></div>
+        </div>
+        <button class="btn scan" onclick="openScanner('saleProduct')">📷</button>
+      </div>
+      <input type="hidden" id="saleProduct">
+      <div class="row">
+        <input id="saleQty" type="number" placeholder="Quantity" value="1" oninput="updateSaleTotal()">
+        <input id="salePrice" type="number" placeholder="Sale Price" oninput="updateSaleTotal()">
+      </div>
+      <input id="saleDiscount" type="number" placeholder="Discount (Rs)" value="0" oninput="updateSaleTotal()">
+      <div style="background:#e8f5e9;border:2px solid #11998e;border-radius:8px;padding:8px;margin:6px 0;text-align:center">
+        <div style="font-size:.72rem;color:#555">Total / کل رقم</div>
+        <div id="saleTotalDisplay" style="font-size:1.2rem;font-weight:bold;color:#11998e">Rs 0</div>
+      </div>
+      <label style="font-size:.78rem">Customer (optional)</label>
+      <select id="saleCustomer"><option value="">-- Walk-in (Cash) --</option></select>
+      <div id="creditFields" style="display:none;margin-top:4px">
+        <label style="font-size:.78rem;color:#856404;font-weight:bold">💳 Credit Sale (Udhaar)</label>
+        <input id="salePaid" type="number" placeholder="Paid Now (Rs)" value="0" oninput="updateSaleTotal()">
+        <div style="background:#fff3cd;border:1px solid #ffc107;border-radius:6px;padding:6px;margin-top:4px;text-align:center;font-size:.82rem">
+          Udhaar / اُدھار: <b id="dueDisplay" style="color:#eb3349">Rs 0</b>
+        </div>
+      </div>
+      <button class="btn green" onclick="addSale()">Complete Sale</button>
+    </div>
+    <div class="card"><h2>📋 Today's Sales</h2><div id="saleList"></div></div>
+  </section>
+
+  <section id="customers">
+    <div class="card">
+      <h2>➕ Add Customer</h2>
+      <input id="cName" placeholder="Customer Name">
+      <input id="cPhone" placeholder="Phone">
+      <input id="cAddress" placeholder="Address (optional)">
+      <button class="btn" onclick="addCustomer()">Save Customer</button>
+    </div>
+    <div class="card">
+      <h2>👥 Customers & Udhaar</h2>
+      <input id="searchCustomer" placeholder="🔍 Search customer" oninput="renderCustomers()">
+      <div id="customersList" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section id="expenses">
+    <div class="card">
+      <h2>💸 Add Expense</h2>
+      <input id="expTitle" placeholder="Expense Title">
+      <input id="expAmount" type="number" placeholder="Amount (Rs)">
+      <input id="expNote" placeholder="Note (optional)">
+      <button class="btn red" onclick="addExpense()">Add Expense</button>
+    </div>
+    <div class="card"><h2>📋 Expense History</h2><div id="expenseList"></div></div>
+  </section>
+
+  <section id="reports">
+    <div class="card">
+      <h2>📈 Reports</h2>
+      <div class="tabs-small">
+        <button class="active" onclick="setReportRange('today', this)">Today</button>
+        <button onclick="setReportRange('week', this)">7 Days</button>
+        <button onclick="setReportRange('month', this)">This Month</button>
+        <button onclick="setReportRange('all', this)">All Time</button>
+      </div>
+      <div id="reportContent"></div>
+    </div>
+  </section>
+
+  <section id="backup">
+    <div class="card">
+      <h2>🏪 Shop Info</h2>
+      <input id="shopName" placeholder="Shop Name">
+      <input id="shopAddress" pl10px;border:2px solid #eb3349;color:#eb3349;border-radius:6px;font-weight:bold;transform:rotate(-4deg);font-size:.75rem}
   @media print{
     body *{visibility:hidden}
     #printPaper,#printPaper *{visibility:visible}
