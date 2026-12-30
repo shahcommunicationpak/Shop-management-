@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Shop Manager - Mobile Accessories</title>
+<title>Shop Manager v9 - Mobile Accessories</title>
 <link rel="manifest" href='data:application/manifest+json,{"name":"Shop Manager","short_name":"Shop Manager","start_url":"./index.html","display":"standalone","background_color":"#1e3c72","theme_color":"#1e3c72","orientation":"portrait","icons":[{"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMWUzYzcyIi8+PHRleHQgeD0iMjU2IiB5PSIzMjAiIGZvbnQtc2l6ZT0iMjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj7wn5OxPC90ZXh0Pjwvc3ZnPg==","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}]}'>
 <meta name="theme-color" content="#1e3c72">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -135,7 +135,7 @@ nav,header,main,.toast{display:none!important}
 </head>
 <body>
 <header>
-<h1>📱 Shop Manager</h1>
+<h1>📱 Shop Manager <span style="font-size:.7rem;background:#38ef7d;color:#000;padding:2px 6px;border-radius:6px;vertical-align:middle;">v9</span></h1>
 <p>Mobile Accessories — موبائل لوازمات</p>
 </header>
 <nav>
@@ -324,629 +324,56 @@ Udhaar / اُدھار: <b id="dueDisplay" style="color:#eb3349">Rs 0</b>
 <button class="print" onclick="window.print()">🖨️ Print / Save PDF</button>
 <button class="close" onclick="closePrint()">✕ Close</button>
 </div>
-<de;color:#11998e;border-radius:6px;font-weight:bold;transform:rotate(-4deg);font-size:.75rem}
-#printPaper .due-stamp{display:inline-block;padding:2px 10px;border:2px solid #eb3349;color:#eb3349;border-radius:6px;font-weight:bold;transform:rotate(-4deg);font-size:.75rem}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:800;align-items:center;justify-content:center;padding:14px}
-.modal.show{display:flex}
-.modal-content{background:#fff;border-radius:12px;padding:16px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto}
-.modal-content h3{margin-bottom:10px;color:#1e3c72;font-size:1rem}
-.modal-content .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.modal-content .btn-row{display:flex;gap:8px;margin-top:10px}
-.modal-content .btn-row button{flex:1}
-@media print{
-body *{visibility:hidden}
-#printPaper,#printPaper *{visibility:visible}
-#printPaper{position:absolute;left:0;top:0;box-shadow:none;margin:0;padding:15px;max-width:100%}
-#printScreen{padding:0;background:#fff}
-#printScreen .toolbar,#printScreen .pdf-tip{display:none}
-nav,header,main,.toast{display:none!important}
-}
-@media(max-width:400px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header>
-<h1>📱 Shop Manager</h1>
-<p>Mobile Accessories — موبائل لوازمات</p>
-</header>
-<nav>
-<button data-tab="dashboard" class="active">📊 Dashboard</button>
-<button data-tab="products">📦 Products</button>
-<button data-tab="purchase">🛒 Purchase</button>
-<button data-tab="sale">💰 Sale</button>
-<button data-tab="customers">👥 Customers</button>
-<button data-tab="expenses">💸 Expenses</button>
-<button data-tab="reports">📈 Reports</button>
-<button data-tab="backup">💾 Backup</button>
-</nav>
-<main>
-<section id="dashboard" class="active">
-<div class="alert-box" id="lowStockAlert" style="display:none"></div>
-<div class="card">
-<h2>📊 Dashboard</h2>
-<div class="grid">
-<div class="stat green"><div class="label">Today Sales</div><div class="value" id="dTodaySales">Rs 0</div></div>
-<div class="stat orange"><div class="label">Today Profit</div><div class="value" id="dTodayProfit">Rs 0</div></div>
-<div class="stat"><div class="label">Today Purchases</div><div class="value" id="dTodayPurchase">Rs 0</div></div>
-<div class="stat"><div class="label">Stock Value</div><div class="value" id="dStockValue">Rs 0</div></div>
-<div class="stat green"><div class="label">Total Sales</div><div class="value" id="dTotalSales">Rs 0</div></div>
-<div class="stat orange"><div class="label">Total Profit</div><div class="value" id="dTotalProfit">Rs 0</div></div>
-<div class="stat"><div class="label">Total Products</div><div class="value" id="dTotalProducts">0</div></div>
-<div class="stat red"><div class="label">Low Stock</div><div class="value" id="dLowStockCount">0</div></div>
-<div class="stat red"><div class="label">Total Udhaar</div><div class="value" id="dTotalUdhaar">Rs 0</div></div>
-<div class="stat orange"><div class="label">Total Customers</div><div class="value" id="dTotalCustomers">0</div></div>
+<div class="pdf-tip">💡 Print dialog mein <b>"Save as PDF"</b> select karein (printer list mein neeche dekhein)</div>
+<div id="printPaper"></div>
 </div>
-</div>
-<div class="card"><h2>⚠️ Low Stock Items</h2><div id="lowStockList"></div></div>
-</section>
-<section id="products">
-<div class="card">
-<h2>➕ Add Product</h2>
-<input id="pName" placeholder="Product Name / نام">
-<div class="row-with-scan">
-<input id="pCode" placeholder="Product Code / بارکوڈ">
-<button class="btn scan" onclick="openScanner('pCode')">📷</button>
-</div>
-<input id="pCategory" placeholder="Category / کیٹیگری">
+
+<div id="editProductModal" class="modal">
+<div class="modal-content">
+<h3>✏️ Edit Product</h3>
+<input id="epName" placeholder="Name">
+<input id="epCode" placeholder="Code">
+<input id="epCategory" placeholder="Category">
 <div class="row">
-<input id="pPurchasePrice" type="number" placeholder="Purchase Price">
-<input id="pSalePrice" type="number" placeholder="Sale Price">
+<input id="epPurchasePrice" type="number" placeholder="Purchase Price">
+<input id="epSalePrice" type="number" placeholder="Sale Price">
 </div>
 <div class="row">
-<input id="pStock" type="number" placeholder="Opening Stock">
-<input id="pThreshold" type="number" placeholder="Low Stock Alert (e.g. 5)">
+<input id="epStock" type="number" placeholder="Stock">
+<input id="epThreshold" type="number" placeholder="Threshold">
 </div>
-<button class="btn photo" onclick="document.getElementById('pPhotoInput').click()">📸 Take Photo / تصویر</button>
-<input type="file" id="pPhotoInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto(event)">
-<div id="photoPreviewWrap"><img id="photoPreview" alt=""><button class="remove" onclick="removePhoto()">✕ Remove</button></div>
-<button class="btn" onclick="addProduct()">Save Product</button>
+<div class="btn-row">
+<button class="btn" onclick="saveProductEdit()">Save</button>
+<button class="btn red" onclick="closeProductEdit()">Cancel</button>
 </div>
-<div class="card">
-<h2>📦 Products <button class="btn invoice small" onclick="showRateList()">🖨️ Rate List</button></h2>
-<input id="searchProduct" placeholder="🔍 Search..." oninput="renderProducts()">
-<div id="productsList" style="margin-top:8px"></div>
 </div>
-</section>
-<section id="purchase">
-<div class="card">
-<h2>🛒 Add Purchase</h2>
-<label style="font-size:.78rem">Product (search or scan)</label>
-<div class="row-with-scan">
-<div class="picker" onclick="event.stopPropagation()">
-<input id="purProductSearch" placeholder="Type to search..." autocomplete="off" onfocus="showPicker('pur')" onclick="showPicker('pur')" oninput="filterPicker('pur')">
-<div class="picker-list" id="purPickerList"></div>
 </div>
-<button class="btn scan" onclick="openScanner('purProduct')">📷</button>
-</div>
-<input type="hidden" id="purProduct">
+
+<div id="editPurchaseModal" class="modal">
+<div class="modal-content">
+<h3>✏️ Edit Purchase</h3>
+<p id="epPurProductInfo" style="font-size:.82rem;color:#1e3c72;margin-bottom:8px"></p>
 <div class="row">
-<input id="purQty" type="number" placeholder="Quantity">
-<input id="purPrice" type="number" placeholder="Purchase Price">
+<input id="epPurQty" type="number" placeholder="Quantity">
+<input id="epPurPrice" type="number" placeholder="Price">
 </div>
-<input id="purNote" placeholder="Note (optional)">
-<button class="btn green" onclick="addPurchase()">Add Stock</button>
-</div>
-<div class="card"><h2>📋 Purchase History</h2><div id="purchaseList"></div></div>
-</section>
-<section id="sale">
-<div class="card">
-<h2>💰 New Sale</h2>
-<label style="font-size:.78rem">Product (search or scan)</label>
-<div class="row-with-scan">
-<div class="picker" onclick="event.stopPropagation()">
-<input id="saleProductSearch" placeholder="Type to search..." autocomplete="off" onfocus="showPicker('sale')" onclick="showPicker('sale')" oninput="filterPicker('sale')">
-<div class="picker-list" id="salePickerList"></div>
-</div>
-<button class="btn scan" onclick="openScanner('saleProduct')">📷</button>
-</div>
-<input type="hidden" id="saleProduct">
-<div class="row">
-<input id="saleQty" type="number" placeholder="Quantity" value="1" oninput="updateSaleTotal()">
-<input id="salePrice" type="number" placeholder="Sale Price" oninput="updateSaleTotal()">
-</div>
-<input id="saleDiscount" type="number" placeholder="Discount (Rs)" value="0" oninput="updateSaleTotal()">
-<div style="background:#e8f5e9;border:2px solid #11998e;border-radius:8px;padding:8px;margin:6px 0;text-align:center">
-<div style="font-size:.72rem;color:#555">Total / کل رقم</div>
-<div id="saleTotalDisplay" style="font-size:1.2rem;font-weight:bold;color:#11998e">Rs 0</div>
-</div>
-<label style="font-size:.78rem">Customer (optional)</label>
-<select id="saleCustomer"><option value="">-- Walk-in (Cash) --</option></select>
-<div id="creditFields" style="display:none;margin-top:4px">
-<label style="font-size:.78rem;color:#856404;font-weight:bold">💳 Credit Sale (Udhaar)</label>
-<input id="salePaid" type="number" placeholder="Paid Now (Rs)" value="0" oninput="updateSaleTotal()">
-<div style="background:#fff3cd;border:1px solid #ffc107;border-radius:6px;padding:6px;margin-top:4px;text-align:center;font-size:.82rem">
-Udhaar / اُدھار: <b id="dueDisplay" style="color:#eb3349">Rs 0</b>
+<input id="epPurNote" placeholder="Note">
+<p style="font-size:.72rem;color:#856404;margin-top:4px">Stock aur average rate automatically recalculate honge</p>
+<div class="btn-row">
+<button class="btn" onclick="savePurchaseEdit()">Save</button>
+<button class="btn red" onclick="closePurchaseEdit()">Cancel</button>
 </div>
 </div>
-<button class="btn green" onclick="addSale()">Complete Sale</button>
 </div>
-<div class="card"><h2>📋 Today's Sales</h2><div id="saleList"></div></div>
-</section>
-<section id="customers">
-<div class="card">
-<h2>➕ Add Customer</h2>
-<input id="cName" placeholder="Customer Name">
-<input id="cPhone" placeholder="Phone">
-<input id="cAddress" placeholder="Address (optional)">
-<button class="btn" onclick="addCustomer()">Save Customer</button>
-</div>
-<div class="card">
-<h2>👥 Customers & Udhaar</h2>
-<input id="searchCustomer" placeholder="🔍 Search customer" oninput="renderCustomers()">
-<div id="customersList" style="margin-top:8px"></div>
-</div>
-</section>
-<section id="expenses">
-<div class="card">
-<h2>💸 Add Expense</h2>
-<input id="expTitle" placeholder="Expense Title">
-<input id="expAmount" type="number" placeholder="Amount (Rs)">
-<input id="expNote" placeholder="Note (optional)">
-<button class="btn red" onclick="addExpense()">Add Expense</button>
-</div>
-<div class="card"><h2>📋 Expense History</h2><div id="expenseList"></div></div>
-</section>
-<section id="reports">
-<div class="card">
-<h2>📈 Reports</h2>
-<div class="tabs-small">
-<button class="active" onclick="setReportRange('today', this)">Today</button>
-<button onclick="setReportRange('week', this)">7 Days</button>
-<button onclick="setReportRange('month', this)">This Month</button>
-<button onclick="setReportRange('all', this)">All Time</button>
-</div>
-<div id="reportContent"></div>
-</div>
-</section>
-<section id="backup">
-<div class="card">
-<h2>🏪 Shop Info</h2>
-<input id="shopName" placeholder="Shop Name">
-<input id="shopAddress" placeholder="Address">
-<input id="shopPhone" placeholder="Phone">
-<button class="btn" onclick="saveShopInfo()">Save Shop Info</button>
-</div>
-<div class="card">
-<h2>💾 Backup & Restore</h2>
-<button class="btn green" onclick="exportData()">⬇️ Export Backup</button>
-<label style="display:block;margin-top:8px;font-size:.82rem">Import Backup:</label>
-<input type="file" id="importFile" accept=".json" onchange="importData(event)">
-<hr style="margin:12px 0">
-<button class="btn red" onclick="resetData()">🗑️ Reset All Data</button>
-</div>
-</section>
-</main>
 
-<div id="scannerModal">
-<h3>📷 Scan Barcode</h3>
-<div id="scannerVideoWrap">
-<video id="scannerVideo" playsinline muted></video>
-<div class="scan-frame"></div>
-</div>
-<div id="scannerStatus">Starting camera…</div>
-<button class="close" onclick="closeScanner()">✕ Close</button>
-</div>
-<div id="lightbox" onclick="closeLightbox()">
-<button class="close" onclick="closeLightbox()">×</button>
-<img id="lightboxImg" alt="">
-</div>
-<div id="printScreen">
-<div class="toolbar">
-<button class="print" onclick="window.print()">🖨️ Print / Save PDF</button>
-<button class="close" onclick="closePrint()">✕ Close</button>
-</div>
-<dntPaper .inv-foot{margin-top:18px;text-align:center;font-size:.72rem;color:#666;border-top:1px dashed #aaa;padding-top:10px}
-  #printPaper .paid-stamp{display:inline-block;padding:2px 10px;border:2px solid #11998e;color:#11998e;border-radius:6px;font-weight:bold;transform:rotate(-4deg);font-size:.75rem}
-  #printPaper .due-stamp{display:inline-block;padding:2px 10px;border:2px solid #eb3349;color:#eb3349;border-radius:6px;font-weight:bold;transform:rotate(-4deg);font-size:.75rem}
-  /* Modal for edit */
-  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:800;align-items:center;justify-content:center;padding:14px}
-  .modal.show{display:flex}
-  .modal-content{background:#fff;border-radius:12px;padding:16px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto}
-  .modal-content h3{margin-bottom:10px;color:#1e3c72;font-size:1rem}
-  .modal-content .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .modal-content .btn-row{display:flex;gap:8px;margin-top:10px}
-  .modal-content .btn-row button{flex:1}
-  @media print{
-    body *{visibility:hidden}
-    #printPaper,#printPaper *{visibility:visible}
-    #printPaper{position:absolute;left:0;top:0;box-shadow:none;margin:0;padding:15px;max-width:100%}
-    #printScreen{padding:0;background:#fff}
-    #printScreen .toolbar,#printScreen .pdf-tip{display:none}
-    nav,header,main,.toast{display:none!important}
-  }
-  @media(max-width:400px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header>
-  <h1>📱 Shop Manager</h1>
-  <p>Mobile Accessories — موبائل لوازمات</p>
-</header>
-<nav>
-  <button data-tab="dashboard" class="active">📊 Dashboard</button>
-  <button data-tab="products">📦 Products</button>
-  <button data-tab="purchase">🛒 Purchase</button>
-  <button data-tab="sale">💰 Sale</button>
-  <button data-tab="customers">👥 Customers</button>
-  <button data-tab="expenses">💸 Expenses</button>
-  <button data-tab="reports">📈 Reports</button>
-  <button data-tab="backup">💾 Backup</button>
-</nav>
-<main>
-  <section id="dashboard" class="active">
-    <div class="alert-box" id="lowStockAlert" style="display:none"></div>
-    <div class="card">
-      <h2>📊 Dashboard</h2>
-      <div class="grid">
-        <div class="stat green"><div class="label">Today Sales</div><div class="value" id="dTodaySales">Rs 0</div></div>
-        <div class="stat orange"><div class="label">Today Profit</div><div class="value" id="dTodayProfit">Rs 0</div></div>
-        <div class="stat"><div class="label">Today Purchases</div><div class="value" id="dTodayPurchase">Rs 0</div></div>
-        <div class="stat"><div class="label">Stock Value</div><div class="value" id="dStockValue">Rs 0</div></div>
-        <div class="stat green"><div class="label">Total Sales</div><div class="value" id="dTotalSales">Rs 0</div></div>
-        <div class="stat orange"><div class="label">Total Profit</div><div class="value" id="dTotalProfit">Rs 0</div></div>
-        <div class="stat"><div class="label">Total Products</div><div class="value" id="dTotalProducts">0</div></div>
-        <div class="stat red"><div class="label">Low Stock</div><div class="value" id="dLowStockCount">0</div></div>
-        <div class="stat red"><div class="label">Total Udhaar</div><div class="value" id="dTotalUdhaar">Rs 0</div></div>
-        <div class="stat orange"><div class="label">Total Customers</div><div class="value" id="dTotalCustomers">0</div></div>
-      </div>
-    </div>
-    <div class="card"><h2>⚠️ Low Stock Items</h2><div id="lowStockList"></div></div>
-  </section>
-
-  <section id="products">
-    <div class="card">
-      <h2>➕ Add Product</h2>
-      <input id="pName" placeholder="Product Name / نام">
-      <div class="row-with-scan">
-        <input id="pCode" placeholder="Product Code / بارکوڈ">
-        <button class="btn scan" onclick="openScanner('pCode')">📷</button>
-      </div>
-      <input id="pCategory" placeholder="Category / کیٹیگری">
-      <div class="row">
-        <input id="pPurchasePrice" type="number" placeholder="Purchase Price">
-        <input id="pSalePrice" type="number" placeholder="Sale Price">
-      </div>
-      <div class="row">
-        <input id="pStock" type="number" placeholder="Opening Stock">
-        <input id="pThreshold" type="number" placeholder="Low Stock Alert (e.g. 5)">
-      </div>
-      <button class="btn photo" onclick="document.getElementById('pPhotoInput').click()">📸 Take Photo / تصویر</button>
-      <input type="file" id="pPhotoInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto(event)">
-      <div id="photoPreviewWrap">
-        <img id="photoPreview" alt="">
-        <button class="remove" onclick="removePhoto()">✕ Remove</button>
-      </div>
-      <button class="btn" onclick="addProduct()">Save Product</button>
-    </div>
-    <div class="card">
-      <h2>📦 Products <button class="btn invoice small" onclick="showRateList()">🖨️ Rate List</button></h2>
-      <input id="searchProduct" placeholder="🔍 Search..." oninput="renderProducts()">
-      <div id="productsList" style="margin-top:8px"></div>
-    </div>
-  </section>
-
-  <section id="purchase">
-    <div class="card">
-      <h2>🛒 Add Purchase</h2>
-      <label style="font-size:.78rem">Product (search or scan)</label>
-      <div class="row-with-scan">
-        <div class="picker" onclick="event.stopPropagation()">
-          <input id="purProductSearch" placeholder="Type to search..." autocomplete="off" onfocus="showPicker('pur')" onclick="showPicker('pur')" oninput="filterPicker('pur')">
-          <div class="picker-list" id="purPickerList"></div>
-        </div>
-        <button class="btn scan" onclick="openScanner('purProduct')">📷</button>
-      </div>
-      <input type="hidden" id="purProduct">
-      <div class="row">
-        <input id="purQty" type="number" placeholder="Quantity">
-        <input id="purPrice" type="number" placeholder="Purchase Price">
-      </div>
-      <input id="purNote" placeholder="Note (optional)">
-      <button class="btn green" onclick="addPurchase()">Add Stock</button>
-    </div>
-    <div class="card"><h2>📋 Purchase History</h2><div id="purchaseList"></div></div>
-  </section>
-
-  <section id="sale">
-    <div class="card">
-      <h2>💰 New Sale</h2>
-      <label style="font-size:.78rem">Product (search or scan)</label>
-      <div class="row-with-scan">
-        <div class="picker" onclick="event.stopPropagation()">
-          <input id="saleProductSearch" placeholder="Type to search..." autocomplete="off" onfocus="showPicker('sale')" onclick="showPicker('sale')" oninput="filterPicker('sale')">
-          <div class="picker-list" id="salePickerList"></div>
-        </div>
-        <button class="btn scan" onclick="openScanner('saleProduct')">📷</button>
-      </div>
-      <input type="hidden" id="saleProduct">
-      <div class="row">
-        <input id="saleQty" type="number" placeholder="Quantity" value="1" oninput="updateSaleTotal()">
-        <input id="salePrice" type="number" placeholder="Sale Price" oninput="updateSaleTotal()">
-      </div>
-      <input id="saleDiscount" type="number" placeholder="Discount (Rs)" value="0" oninput="updateSaleTotal()">
-      <div style="background:#e8f5e9;border:2px solid #11998e;border-radius:8px;padding:8px;margin:6px 0;text-align:center">
-        <div style="font-size:.72rem;color:#555">Total / کل رقم</div>
-        <div id="saleTotalDisplay" style="font-size:1.2rem;font-weight:bold;color:#11998e">Rs 0</div>
-      </div>
-      <label style="font-size:.78rem">Customer (optional)</label>
-      <select id="saleCustomer"><option value="">-- Walk-in (Cash) --</option></select>
-      <div id="creditFields" style="display:none;margin-top:4px">
-        <label style="font-size:.78rem;color:#856404;font-weight:bold">💳 Credit Sale (Udhaar)</label>
-        <input id="salePaid" type="number" placeholder="Paid Now (Rs)" value="0" oninput="updateSaleTotal()">
-        <div style="background:#fff3cd;border:1px solid #ffc107;border-radius:6px;padding:6px;margin-top:4px;text-align:center;font-size:.82rem">
-          Udhaar / اُدھار: <b id="dueDisplay" style="color:#eb3349">Rs 0</b>
-        </div>
-      </div>
-      <button class="btn green" onclick="addSale()">Complete Sale</button>
-    </div>
-    <div class="card"><h2>📋 Today's Sales</h2><div id="saleList"></div></div>
-  </section>
-
-  <section id="customers">
-    <div class="card">
-      <h2>➕ Add Customer</h2>
-      <input id="cName" placeholder="Customer Name">
-      <input id="cPhone" placeholder="Phone">
-      <input id="cAddress" placeholder="Address (optional)">
-      <button class="btn" onclick="addCustomer()">Save Customer</button>
-    </div>
-    <div class="card">
-      <h2>👥 Customers & Udhaar</h2>
-      <input id="searchCustomer" placeholder="🔍 Search customer" oninput="renderCustomers()">
-      <div id="customersList" style="margin-top:8px"></div>
-    </div>
-  </section>
-
-  <section id="expenses">
-    <div class="card">
-      <h2>💸 Add Expense</h2>
-      <input id="expTitle" placeholder="Expense Title">
-      <input id="expAmount" type="number" placeholder="Amount (Rs)">
-      <input id="expNote" placeholder="Note (optional)">
-      <button class="btn red" onclick="addExpense()">Add Expense</button>
-    </div>
-    <div class="card"><h2>📋 Expense History</h2><div id="expenseList"></div></div>
-  </section>
-
-  <section id="reports">
-    <div class="card">
-      <h2>📈 Reports</h2>
-      <div class="tabs-small">
-        <button class="active" onclick="setReportRange('today', this)">Today</button>
-        <button onclick="setReportRange('week', this)">7 Days</button>
-        <button onclick="setReportRange('month', this)">This Month</button>
-        <button onclick="setReportRange('all', this)">All Time</button>
-      </div>
-      <div id="reportContent"></div>
-    </div>
-  </section>
-
-  <section id="backup">
-    <div class="card">
-      <h2>🏪 Shop Info</h2>
-      <input id="shopName" placeholder="Shop Name">
-      <input id="shopAddress" pl10px;border:2px solid #eb3349;color:#eb3349;border-radius:6px;font-weight:bold;transform:rotate(-4deg);font-size:.75rem}
-  @media print{
-    body *{visibility:hidden}
-    #printPaper,#printPaper *{visibility:visible}
-    #printPaper{position:absolute;left:0;top:0;box-shadow:none;margin:0;padding:15px;max-width:100%}
-    #printScreen{padding:0;background:#fff}
-    #printScreen .toolbar{display:none}
-    nav,header,main,.toast{display:none!important}
-  }
-  @media(max-width:400px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header>
-  <h1>📱 Shop Manager</h1>
-  <p>Mobile Accessories — موبائل لوازمات</p>
-</header>
-<nav>
-  <button data-tab="dashboard" class="active">📊 Dashboard</button>
-  <button data-tab="products">📦 Products</button>
-  <button data-tab="purchase">🛒 Purchase</button>
-  <button data-tab="sale">💰 Sale</button>
-  <button data-tab="customers">👥 Customers</button>
-  <button data-tab="expenses">💸 Expenses</button>
-  <button data-tab="reports">📈 Reports</button>
-  <button data-tab="backup">💾 Backup</button>
-</nav>
-<main>
-  <section id="dashboard" class="active">
-    <div class="alert-box" id="lowStockAlert" style="display:none"></div>
-    <div class="card">
-      <h2>📊 Dashboard</h2>
-      <div class="grid">
-        <div class="stat green"><div class="label">Today Sales</div><div class="value" id="dTodaySales">Rs 0</div></div>
-        <div class="stat orange"><div class="label">Today Profit</div><div class="value" id="dTodayProfit">Rs 0</div></div>
-        <div class="stat"><div class="label">Today Purchases</div><div class="value" id="dTodayPurchase">Rs 0</div></div>
-        <div class="stat"><div class="label">Stock Value</div><div class="value" id="dStockValue">Rs 0</div></div>
-        <div class="stat green"><div class="label">Total Sales</div><div class="value" id="dTotalSales">Rs 0</div></div>
-        <div class="stat orange"><div class="label">Total Profit</div><div class="value" id="dTotalProfit">Rs 0</div></div>
-        <div class="stat"><div class="label">Total Products</div><div class="value" id="dTotalProducts">0</div></div>
-        <div class="stat red"><div class="label">Low Stock</div><div class="value" id="dLowStockCount">0</div></div>
-        <div class="stat red"><div class="label">Total Udhaar</div><div class="value" id="dTotalUdhaar">Rs 0</div></div>
-        <div class="stat orange"><div class="label">Total Customers</div><div class="value" id="dTotalCustomers">0</div></div>
-      </div>
-    </div>
-    <div class="card"><h2>⚠️ Low Stock Items</h2><div id="lowStockList"></div></div>
-  </section>
-
-  <section id="products">
-    <div class="card">
-      <h2>➕ Add Product</h2>
-      <input id="pName" placeholder="Product Name / نام">
-      <div class="row-with-scan">
-        <input id="pCode" placeholder="Product Code / بارکوڈ">
-        <button class="btn scan" onclick="openScanner('pCode')">📷</button>
-      </div>
-      <input id="pCategory" placeholder="Category / کیٹیگری">
-      <div class="row">
-        <input id="pPurchasePrice" type="number" placeholder="Purchase Price">
-        <input id="pSalePrice" type="number" placeholder="Sale Price">
-      </div>
-      <div class="row">
-        <input id="pStock" type="number" placeholder="Opening Stock">
-        <input id="pThreshold" type="number" placeholder="Low Stock Alert (e.g. 5)">
-      </div>
-      <button class="btn photo" onclick="document.getElementById('pPhotoInput').click()">📸 Take Photo / تصویر</button>
-      <input type="file" id="pPhotoInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto(event)">
-      <div id="photoPreviewWrap">
-        <img id="photoPreview" alt="">
-        <button class="remove" onclick="removePhoto()">✕ Remove</button>
-      </div>
-      <button class="btn" onclick="addProduct()">Save Product</button>
-    </div>
-    <div class="card">
-      <h2>📦 Products <button class="btn invoice small" onclick="showRateList()">🖨️ Rate List</button></h2>
-      <input id="searchProduct" placeholder="🔍 Search..." oninput="renderProducts()">
-      <div id="productsList" style="margin-top:8px"></div>
-    </div>
-  </section>
-
-  <section id="purchase">
-    <div class="card">
-      <h2>🛒 Add Purchase</h2>
-      <label style="font-size:.78rem">Product (search or scan)</label>
-      <div class="row-with-scan">
-        <div class="picker" onclick="event.stopPropagation()">
-          <input id="purProductSearch" placeholder="Type to search..." autocomplete="off" onfocus="showPicker('pur')" onclick="showPicker('pur')" oninput="filterPicker('pur')">
-          <div class="picker-list" id="purPickerList"></div>
-        </div>
-        <button class="btn scan" onclick="openScanner('purProduct')">📷</button>
-      </div>
-      <input type="hidden" id="purProduct">
-      <div class="row">
-        <input id="purQty" type="number" placeholder="Quantity">
-        <input id="purPrice" type="number" placeholder="Purchase Price">
-      </div>
-      <input id="purNote" placeholder="Note (optional)">
-      <button class="btn green" onclick="addPurchase()">Add Stock</button>
-    </div>
-    <div class="card"><h2>📋 Purchase History</h2><div id="purchaseList"></div></div>
-  </section>
-
-  <section id="sale">
-    <div class="card">
-      <h2>💰 New Sale</h2>
-      <label style="font-size:.78rem">Product (search or scan)</label>
-      <div class="row-with-scan">
-        <div class="picker" onclick="event.stopPropagation()">
-          <input id="saleProductSearch" placeholder="Type to search..." autocomplete="off" onfocus="showPicker('sale')" onclick="showPicker('sale')" oninput="filterPicker('sale')">
-          <div class="picker-list" id="salePickerList"></div>
-        </div>
-        <button class="btn scan" onclick="openScanner('saleProduct')">📷</button>
-      </div>
-      <input type="hidden" id="saleProduct">
-      <div class="row">
-        <input id="saleQty" type="number" placeholder="Quantity" value="1" oninput="updateSaleTotal()">
-        <input id="salePrice" type="number" placeholder="Sale Price" oninput="updateSaleTotal()">
-      </div>
-      <input id="saleDiscount" type="number" placeholder="Discount (Rs)" value="0" oninput="updateSaleTotal()">
-      <div style="background:#e8f5e9;border:2px solid #11998e;border-radius:8px;padding:8px;margin:6px 0;text-align:center">
-        <div style="font-size:.72rem;color:#555">Total / کل رقم</div>
-        <div id="saleTotalDisplay" style="font-size:1.2rem;font-weight:bold;color:#11998e">Rs 0</div>
-      </div>
-      <label style="font-size:.78rem">Customer (optional)</label>
-      <select id="saleCustomer"><option value="">-- Walk-in (Cash) --</option></select>
-      <div id="creditFields" style="display:none;margin-top:4px">
-        <label style="font-size:.78rem;color:#856404;font-weight:bold">💳 Credit Sale (Udhaar)</label>
-        <input id="salePaid" type="number" placeholder="Paid Now (Rs)" value="0" oninput="updateSaleTotal()">
-        <div style="background:#fff3cd;border:1px solid #ffc107;border-radius:6px;padding:6px;margin-top:4px;text-align:center;font-size:.82rem">
-          Udhaar / اُدھار: <b id="dueDisplay" style="color:#eb3349">Rs 0</b>
-        </div>
-      </div>
-      <button class="btn green" onclick="addSale()">Complete Sale</button>
-    </div>
-    <div class="card"><h2>📋 Today's Sales</h2><div id="saleList"></div></div>
-  </section>
-
-  <section id="customers">
-    <div class="card">
-      <h2>➕ Add Customer</h2>
-      <input id="cName" placeholder="Customer Name">
-      <input id="cPhone" placeholder="Phone">
-      <input id="cAddress" placeholder="Address (optional)">
-      <button class="btn" onclick="addCustomer()">Save Customer</button>
-    </div>
-    <div class="card">
-      <h2>👥 Customers & Udhaar</h2>
-      <input id="searchCustomer" placeholder="🔍 Search customer" oninput="renderCustomers()">
-      <div id="customersList" style="margin-top:8px"></div>
-    </div>
-  </section>
-
-  <section id="expenses">
-    <div class="card">
-      <h2>💸 Add Expense</h2>
-      <input id="expTitle" placeholder="Expense Title">
-      <input id="expAmount" type="number" placeholder="Amount (Rs)">
-      <input id="expNote" placeholder="Note (optional)">
-      <button class="btn red" onclick="addExpense()">Add Expense</button>
-    </div>
-    <div class="card"><h2>📋 Expense History</h2><div id="expenseList"></div></div>
-  </section>
-
-  <section id="reports">
-    <div class="card">
-      <h2>📈 Reports</h2>
-      <div class="tabs-small">
-        <button class="active" onclick="setReportRange('today', this)">Today</button>
-        <button onclick="setReportRange('week', this)">7 Days</button>
-        <button onclick="setReportRange('month', this)">This Month</button>
-        <button onclick="setReportRange('all', this)">All Time</button>
-      </div>
-      <div id="reportContent"></div>
-    </div>
-  </section>
-
-  <section id="backup">
-    <div class="card">
-      <h2>🏪 Shop Info</h2>
-      <input id="shopName" placeholder="Shop Name">
-      <input id="shopAddress" placeholder="Address">
-      <input id="shopPhone" placeholder="Phone">
-      <button class="btn" onclick="saveShopInfo()">Save Shop Info</button>
-    </div>
-    <div class="card">
-      <h2>💾 Backup & Restore</h2>
-      <button class="btn green" onclick="exportData()">⬇️ Export Backup</button>
-      <label style="display:block;margin-top:8px;font-size:.82rem">Import Backup:</label>
-      <input type="file" id="importFile" accept=".json" onchange="importData(event)">
-      <hr style="margin:12px 0">
-      <button class="btn red" onclick="resetData()">🗑️ Reset All Data</button>
-    </div>
-  </section>
-</main>
-
-<div id="scannerModal">
-  <h3>📷 Scan Barcode</h3>
-  <div id="scannerVideoWrap">
-    <video id="scannerVideo" playsinline muted></video>
-    <div class="scan-frame"></div>
-  </div>
-  <div id="scannerStatus">Starting camera…</div>
-  <button class="close" onclick="closeScanner()">✕ Close</button>
-</div>
-<div id="lightbox" onclick="closeLightbox()">
-  <button class="close" onclick="closeLightbox()">×</button>
-  <img id="lightboxImg" alt="">
-</div>
-<div id="printScreen">
-  <div class="toolbar">
-    <button class="print" onclick="window.print()">🖨️ Print / Save PDF</button>
-    <button class="close" onclick="closePrint()">✕ Close</button>
-  </div>
-  <div id="printPaper"></div>
-</div>
 <div class="toast" id="toast"></div>
 
 <script>
+console.log('Shop Manager v9 loaded');
 let DB={products:[],purchases:[],sales:[],expenses:[],customers:[],payments:[],shopInfo:{name:'',address:'',phone:''}};
 function load(){try{const r=localStorage.getItem('shopManagerDB');if(r)DB=JSON.parse(r)}catch(e){}
-  DB.products=DB.products||[];DB.purchases=DB.purchases||[];DB.sales=DB.sales||[];DB.expenses=DB.expenses||[];
-  DB.customers=DB.customers||[];DB.payments=DB.payments||[];DB.shopInfo=DB.shopInfo||{name:'',address:'',phone:''};}
+DB.products=DB.products||[];DB.purchases=DB.purchases||[];DB.sales=DB.sales||[];DB.expenses=DB.expenses||[];
+DB.customers=DB.customers||[];DB.payments=DB.payments||[];DB.shopInfo=DB.shopInfo||{name:'',address:'',phone:''};}
 function save(){try{localStorage.setItem('shopManagerDB',JSON.stringify(DB))}catch(e){toast('Storage full!')}}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function today(){return new Date().toISOString().slice(0,10)}
@@ -954,514 +381,545 @@ function fmt(n){return 'Rs '+(Number(n)||0).toLocaleString('en-PK',{maximumFract
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
-  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-  b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');
-  if(b.dataset.tab==='dashboard')renderDashboard();
-  if(b.dataset.tab==='products')renderProducts();
-  if(b.dataset.tab==='purchase')renderPurchases();
-  if(b.dataset.tab==='sale'){refreshCustomerDropdown();renderSales();updateSaleTotal()}
-  if(b.dataset.tab==='customers')renderCustomers();
-  if(b.dataset.tab==='expenses')renderExpenses();
-  if(b.dataset.tab==='reports')renderReport();
-  if(b.dataset.tab==='backup')loadShopInfo();
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');
+if(b.dataset.tab==='dashboard')renderDashboard();
+if(b.dataset.tab==='products')renderProducts();
+if(b.dataset.tab==='purchase')renderPurchases();
+if(b.dataset.tab==='sale'){refreshCustomerDropdown();renderSales();updateSaleTotal()}
+if(b.dataset.tab==='customers')renderCustomers();
+if(b.dataset.tab==='expenses')renderExpenses();
+if(b.dataset.tab==='reports')renderReport();
+if(b.dataset.tab==='backup')loadShopInfo();
 }));
 
-/* ===== SEARCHABLE PICKER ===== */
+function getCategories(){return [...new Set(DB.products.map(p=>p.category).filter(c=>c))]}
 function filterPicker(mode){
-  const inp=document.getElementById(mode+'ProductSearch');
-  const hidden=document.getElementById(mode+'Product');
-  const listEl=document.getElementById(mode+'PickerList');
-  const q=(inp.value||'').toLowerCase().trim();
-  const exact=DB.products.find(p=>p.code.toLowerCase()===q||p.name.toLowerCase()===q);
-  if(exact){
-    hidden.value=exact.id;
-    if(mode==='sale'){const pe=document.getElementById('salePrice');if(!pe.value)pe.value=exact.salePrice;updateSaleTotal()}
-    else{const pe=document.getElementById('purPrice');if(!pe.value)pe.value=exact.purchasePrice}
-  } else if(q){
-    hidden.value='';
-  }
-  const list=DB.products.filter(p=>p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q)).slice(0,50);
-  if(!DB.products.length){
-    listEl.innerHTML='<div class="picker-item" style="color:#999;text-align:center">No products added yet</div>';
-  } else if(!list.length){
-    listEl.innerHTML='<div class="picker-item" style="color:#999;text-align:center">No matching product</div>';
-  } else {
-    listEl.innerHTML=list.map(p=>`
-      <div class="picker-item" onclick="selectPicker('${mode}','${p.id}')">
-        <div class="pname">${p.name} <span style="color:#666;font-weight:normal">(${p.code})</span></div>
-        <div class="pmeta">Stock: ${p.stock} · Buy: ${fmt(p.purchasePrice)} · Sell: ${fmt(p.salePrice)}</div>
-      </div>`).join('');
-  }
-  listEl.classList.add('show');
+const inp=document.getElementById(mode+'ProductSearch');
+const hidden=document.getElementById(mode+'Product');
+const listEl=document.getElementById(mode+'PickerList');
+const catEl=document.getElementById(mode+'CategoryFilter');
+const catFilter=catEl?catEl.value:'';
+const q=(inp.value||'').toLowerCase().trim();
+if(q){
+const exact=DB.products.find(p=>p.code.toLowerCase()===q||p.name.toLowerCase()===q);
+if(exact){hidden.value=exact.id;
+if(mode==='sale'){const pe=document.getElementById('salePrice');if(!pe.value)pe.value=exact.salePrice;updateSaleTotal()}
+else{const pe=document.getElementById('purPrice');if(!pe.value)pe.value=exact.purchasePrice}
+}else{hidden.value=''}
+}
+const cats=getCategories();
+const list=DB.products.filter(p=>(!catFilter||p.category===catFilter)&&(p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q))).slice(0,50);
+let html='';
+if(cats.length>0){
+html+=`<div class="picker-cat-row"><select id="${mode}CategoryFilter" onchange="filterPicker('${mode}')"><option value="">All Categories</option>${cats.map(c=>`<option value="${c}" ${catFilter===c?'selected':''}>${c}</option>`).join('')}</select></div>`;
+}
+if(!DB.products.length){html+='<div class="picker-item" style="color:#999;text-align:center">No products added yet</div>'}
+else if(!list.length){html+='<div class="picker-item" style="color:#999;text-align:center">No matching product</div>'}
+else{html+=list.map(p=>`<div class="picker-item" onclick="selectPicker('${mode}','${p.id}')"><div class="pname">${p.name} <span style="color:#666;font-weight:normal">(${p.code})</span></div><div class="pmeta">${p.category?'📁 '+p.category+' · ':''}Stock: ${p.stock} · Buy: ${fmt(p.purchasePrice)} · Sell: ${fmt(p.salePrice)}</div></div>`).join('')}
+listEl.innerHTML=html;
+listEl.classList.add('show');
 }
 function showPicker(mode){filterPicker(mode)}
 function selectPicker(mode,id){
-  const p=DB.products.find(x=>x.id===id);if(!p)return;
-  document.getElementById(mode+'Product').value=id;
-  document.getElementById(mode+'ProductSearch').value=p.name+' ('+p.code+')';
-  document.getElementById(mode+'PickerList').classList.remove('show');
-  if(mode==='sale'){document.getElementById('salePrice').value=p.salePrice;updateSaleTotal()}
-  else{document.getElementById('purPrice').value=p.purchasePrice}
+const p=DB.products.find(x=>x.id===id);if(!p)return;
+document.getElementById(mode+'Product').value=id;
+document.getElementById(mode+'ProductSearch').value=p.name+' ('+p.code+')';
+document.getElementById(mode+'PickerList').classList.remove('show');
+if(mode==='sale'){document.getElementById('salePrice').value=p.salePrice;updateSaleTotal()}
+else{document.getElementById('purPrice').value=p.purchasePrice}
 }
-document.addEventListener('click',e=>{
-  if(!e.target.closest('.picker'))
-    document.querySelectorAll('.picker-list').forEach(x=>x.classList.remove('show'));
-});
+document.addEventListener('click',e=>{if(!e.target.closest('.picker'))document.querySelectorAll('.picker-list').forEach(x=>x.classList.remove('show'))});
 
-/* ===== PHOTO ===== */
 let currentPhotoData=null;
 function handlePhoto(ev){
-  const f=ev.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=e=>{const img=new Image();img.onload=()=>{
-    const ms=300;let{width,height}=img;
-    if(width>height&&width>ms){height*=ms/width;width=ms}else if(height>ms){width*=ms/height;height=ms}
-    const c=document.createElement('canvas');c.width=width;c.height=height;
-    c.getContext('2d').drawImage(img,0,0,width,height);
-    currentPhotoData=c.toDataURL('image/jpeg',.7);
-    document.getElementById('photoPreview').src=currentPhotoData;
-    document.getElementById('photoPreviewWrap').style.display='flex';
-  };img.src=e.target.result};
-  r.readAsDataURL(f);ev.target.value='';
+const f=ev.target.files[0];if(!f)return;
+const r=new FileReader();
+r.onload=e=>{const img=new Image();img.onload=()=>{
+const ms=300;let{width,height}=img;
+if(width>height&&width>ms){height*=ms/width;width=ms}else if(height>ms){width*=ms/height;height=ms}
+const c=document.createElement('canvas');c.width=width;c.height=height;
+c.getContext('2d').drawImage(img,0,0,width,height);
+currentPhotoData=c.toDataURL('image/jpeg',.7);
+document.getElementById('photoPreview').src=currentPhotoData;
+document.getElementById('photoPreviewWrap').style.display='flex';
+};img.src=e.target.result};
+r.readAsDataURL(f);ev.target.value='';
 }
 function removePhoto(){currentPhotoData=null;document.getElementById('photoPreviewWrap').style.display='none'}
 
-/* ===== PRODUCTS ===== */
 function nextProductCode(){
-  const nums=DB.products.map(p=>(p.code||'').match(/(\d+)$/)).filter(m=>m).map(m=>parseInt(m[1]));
-  const n=nums.length?Math.max(...nums)+1:1;
-  return 'ACC-'+String(n).padStart(3,'0');
+const nums=DB.products.map(p=>(p.code||'').match(/(\d+)$/)).filter(m=>m).map(m=>parseInt(m[1]));
+const n=nums.length?Math.max(...nums)+1:1;
+return 'ACC-'+String(n).padStart(3,'0');
 }
 function addProduct(){
-  const name=document.getElementById('pName').value.trim();
-  if(!name){toast('Enter product name');return}
-  const code=(document.getElementById('pCode').value.trim()||nextProductCode()).trim();
-  const category=document.getElementById('pCategory').value.trim();
-  const purchasePrice=parseFloat(document.getElementById('pPurchasePrice').value)||0;
-  const salePrice=parseFloat(document.getElementById('pSalePrice').value)||0;
-  const stock=parseFloat(document.getElementById('pStock').value)||0;
-  const threshold=parseFloat(document.getElementById('pThreshold').value)||5;
-
-  // Duplicate barcode check
-  if(DB.products.some(p=>(p.code||'').toLowerCase()===code.toLowerCase())){
-    toast('❌ Ye barcode/code pehle se mojood hai!');
-    return;
-  }
-  // Duplicate name check
-  if(DB.products.some(p=>(p.name||'').toLowerCase()===name.toLowerCase())){
-    toast('❌ Ye product name pehle se mojood hai!');
-    return;
-  }
-
-  DB.products.push({id:uid(),code,name,category,purchasePrice,salePrice,stock,threshold,photo:currentPhotoData});
-  save();
-  ['pName','pCode','pCategory','pPurchasePrice','pSalePrice','pStock','pThreshold'].forEach(id=>document.getElementById(id).value='');
-  removePhoto();toast('Product saved ✅');renderProducts();
+const name=document.getElementById('pName').value.trim();
+if(!name){toast('Enter product name');return}
+const code=(document.getElementById('pCode').value.trim()||nextProductCode()).trim();
+const category=document.getElementById('pCategory').value.trim();
+const purchasePrice=parseFloat(document.getElementById('pPurchasePrice').value)||0;
+const salePrice=parseFloat(document.getElementById('pSalePrice').value)||0;
+const stock=parseFloat(document.getElementById('pStock').value)||0;
+const threshold=parseFloat(document.getElementById('pThreshold').value)||5;
+if(DB.products.some(p=>(p.code||'').toLowerCase()===code.toLowerCase())){toast('❌ Ye barcode/code pehle se mojood hai!');return}
+if(DB.products.some(p=>(p.name||'').toLowerCase()===name.toLowerCase())){toast('❌ Ye product name pehle se mojood hai!');return}
+DB.products.push({id:uid(),code,name,category,purchasePrice,salePrice,stock,threshold,photo:currentPhotoData});
+save();
+['pName','pCode','pCategory','pPurchasePrice','pSalePrice','pStock','pThreshold'].forEach(id=>document.getElementById(id).value='');
+removePhoto();toast('Product saved ✅');renderProducts();
 }
 function deleteProduct(id){if(!confirm('Delete product?'))return;DB.products=DB.products.filter(p=>p.id!==id);save();renderProducts()}
 function renderProducts(){
-  const q=(document.getElementById('searchProduct').value||'').toLowerCase();
-  const list=DB.products.filter(p=>p.name.toLowerCase().includes(q)||(p.code||'').toLowerCase().includes(q));
-  const c=document.getElementById('productsList');
-  if(!list.length){c.innerHTML='<div class="empty">No products yet.</div>';return}
-  c.innerHTML=list.map(p=>`
-    <div class="item-line">
-      ${p.photo?`<img class="thumb" src="${p.photo}" onclick="openLightbox('${p.id}')">`:''}
-      <div class="info"><b>${p.name}</b> (${p.code})
-        <small>Buy: ${fmt(p.purchasePrice)} · Sell: ${fmt(p.salePrice)} · Stock: ${p.stock}
-        ${p.stock<=p.threshold?'<span class="badge low">LOW</span>':'<span class="badge ok">OK</span>'}</small>
-      </div>
-      <button class="btn red small" onclick="deleteProduct('${p.id}')">✕</button>
-    </div>`).join('');
+const q=(document.getElementById('searchProduct').value||'').toLowerCase();
+const list=DB.products.filter(p=>p.name.toLowerCase().includes(q)||(p.code||'').toLowerCase().includes(q));
+const c=document.getElementById('productsList');
+if(!list.length){c.innerHTML='<div class="empty">No products yet.</div>';return}
+c.innerHTML=list.map(p=>`
+<div class="item-line">
+${p.photo?`<img class="thumb" src="${p.photo}" onclick="openLightbox('${p.id}')">`:''}
+<div class="info"><b>${p.name}</b> (${p.code})
+${p.category?`<small>📁 ${p.category}</small>`:''}
+<small>Buy: ${fmt(p.purchasePrice)} · Sell: ${fmt(p.salePrice)} · Stock: ${p.stock}
+${p.stock<=p.threshold?'<span class="badge low">LOW</span>':'<span class="badge ok">OK</span>'}</small>
+</div>
+<div class="btns">
+<button class="btn edit small" onclick="openProductEdit('${p.id}')">✏️</button>
+<button class="btn red small" onclick="deleteProduct('${p.id}')">✕</button>
+</div>
+</div>`).join('');
 }
 function openLightbox(id){const p=DB.products.find(x=>x.id===id);if(!p||!p.photo)return;document.getElementById('lightboxImg').src=p.photo;document.getElementById('lightbox').classList.add('show')}
 function closeLightbox(){document.getElementById('lightbox').classList.remove('show')}
 
-/* ===== PURCHASE ===== */
+let editingProductId=null;
+function openProductEdit(id){
+const p=DB.products.find(x=>x.id===id);if(!p)return;
+editingProductId=id;
+document.getElementById('epName').value=p.name;
+document.getElementById('epCode').value=p.code;
+document.getElementById('epCategory').value=p.category||'';
+document.getElementById('epPurchasePrice').value=p.purchasePrice;
+document.getElementById('epSalePrice').value=p.salePrice;
+document.getElementById('epStock').value=p.stock;
+document.getElementById('epThreshold').value=p.threshold;
+document.getElementById('editProductModal').classList.add('show');
+}
+function saveProductEdit(){
+const p=DB.products.find(x=>x.id===editingProductId);if(!p)return;
+const name=document.getElementById('epName').value.trim();
+const code=document.getElementById('epCode').value.trim();
+if(!name||!code){toast('Name & code required');return}
+if(DB.products.some(x=>x.id!==editingProductId&&x.code.toLowerCase()===code.toLowerCase())){toast('❌ Barcode/code pehle se mojood hai!');return}
+if(DB.products.some(x=>x.id!==editingProductId&&x.name.toLowerCase()===name.toLowerCase())){toast('❌ Ye product name pehle se mojood hai!');return}
+p.name=name;p.code=code;
+p.category=document.getElementById('epCategory').value.trim();
+p.purchasePrice=parseFloat(document.getElementById('epPurchasePrice').value)||0;
+p.salePrice=parseFloat(document.getElementById('epSalePrice').value)||0;
+p.stock=parseFloat(document.getElementById('epStock').value)||0;
+p.threshold=parseFloat(document.getElementById('epThreshold').value)||5;
+save();closeProductEdit();renderProducts();toast('Product updated ✅');
+}
+function closeProductEdit(){editingProductId=null;document.getElementById('editProductModal').classList.remove('show')}
+
 function addPurchase(){
-  const pid=document.getElementById('purProduct').value;
-  const qty=parseFloat(document.getElementById('purQty').value)||0;
-  const price=parseFloat(document.getElementById('purPrice').value)||0;
-  const note=document.getElementById('purNote').value.trim();
-  if(!pid||qty<=0){toast('Select product & quantity');return}
-  const p=DB.products.find(x=>x.id===pid);if(!p)return;
-  const oldV=p.stock*p.purchasePrice,newV=qty*price;
-  p.stock+=qty;p.purchasePrice=p.stock>0?(oldV+newV)/p.stock:price;
-  DB.purchases.push({id:uid(),productId:pid,code:p.code,name:p.name,qty,price,total:qty*price,note,date:today()});
-  save();
-  ['purQty','purPrice','purNote'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('purProduct').value='';document.getElementById('purProductSearch').value='';
-  renderPurchases();toast('Stock added ✅');
+const pid=document.getElementById('purProduct').value;
+const qty=parseFloat(document.getElementById('purQty').value)||0;
+const price=parseFloat(document.getElementById('purPrice').value)||0;
+const note=document.getElementById('purNote').value.trim();
+if(!pid||qty<=0){toast('Select product & quantity');return}
+const p=DB.products.find(x=>x.id===pid);if(!p)return;
+const oldV=p.stock*p.purchasePrice,newV=qty*price;
+p.stock+=qty;p.purchasePrice=p.stock>0?(oldV+newV)/p.stock:price;
+DB.purchases.push({id:uid(),productId:pid,code:p.code,name:p.name,qty,price,total:qty*price,note,date:today()});
+save();
+['purQty','purPrice','purNote'].forEach(id=>document.getElementById(id).value='');
+document.getElementById('purProduct').value='';document.getElementById('purProductSearch').value='';
+renderPurchases();toast('Stock added ✅');
 }
 function renderPurchases(){
-  const c=document.getElementById('purchaseList');
-  if(!DB.purchases.length){c.innerHTML='<div class="empty">No purchases yet.</div>';return}
-  c.innerHTML=[...DB.purchases].reverse().map(x=>`
-    <div class="item-line"><div class="info"><b>${x.name}</b> (${x.code})
-      <small>Qty: ${x.qty} × ${fmt(x.price)} = ${fmt(x.total)} · ${x.date}${x.note?' · '+x.note:''}</small>
-    </div></div>`).join('');
+const c=document.getElementById('purchaseList');
+if(!DB.purchases.length){c.innerHTML='<div class="empty">No purchases yet.</div>';return}
+c.innerHTML=[...DB.purchases].reverse().map(x=>`
+<div class="item-line"><div class="info"><b>${x.name}</b> (${x.code})
+<small>Qty: ${x.qty} × ${fmt(x.price)} = ${fmt(x.total)} · ${x.date}${x.note?' · '+x.note:''}</small>
+</div>
+<div class="btns">
+<button class="btn edit small" onclick="openPurchaseEdit('${x.id}')">✏️</button>
+</div></div>`).join('');
 }
+let editingPurchaseId=null;
+function openPurchaseEdit(id){
+const pur=DB.purchases.find(x=>x.id===id);if(!pur)return;
+editingPurchaseId=id;
+document.getElementById('epPurProductInfo').textContent=pur.name+' ('+pur.code+')';
+document.getElementById('epPurQty').value=pur.qty;
+document.getElementById('epPurPrice').value=pur.price;
+document.getElementById('epPurNote').value=pur.note||'';
+document.getElementById('editPurchaseModal').classList.add('show');
+}
+function savePurchaseEdit(){
+const pur=DB.purchases.find(x=>x.id===editingPurchaseId);if(!pur)return;
+const p=DB.products.find(x=>x.id===pur.productId);if(!p){toast('Product not found');return}
+const newQty=parseFloat(document.getElementById('epPurQty').value)||0;
+const newPrice=parseFloat(document.getElementById('epPurPrice').value)||0;
+const newNote=document.getElementById('epPurNote').value.trim();
+if(newQty<=0){toast('Enter quantity');return}
+const curVal=p.stock*p.purchasePrice;
+p.stock-=pur.qty;
+p.purchasePrice=p.stock>0?(curVal-(pur.qty*pur.price))/p.stock:0;
+const oldV=p.stock*p.purchasePrice;
+const newV=newQty*newPrice;
+p.stock+=newQty;
+p.purchasePrice=p.stock>0?(oldV+newV)/p.stock:newPrice;
+pur.qty=newQty;pur.price=newPrice;pur.total=newQty*newPrice;pur.note=newNote;
+save();closePurchaseEdit();renderPurchases();renderProducts();toast('Purchase updated ✅');
+}
+function closePurchaseEdit(){editingPurchaseId=null;document.getElementById('editPurchaseModal').classList.remove('show')}
 
-/* ===== CUSTOMERS ===== */
 function refreshCustomerDropdown(){
-  const sel=document.getElementById('saleCustomer');
-  sel.innerHTML='<option value="">-- Walk-in (Cash) --</option>'+DB.customers.map(c=>`<option value="${c.id}">${c.name}${c.phone?' ('+c.phone+')':''}</option>`).join('');
-  sel.onchange=()=>{const has=!!sel.value;document.getElementById('creditFields').style.display=has?'block':'none';if(!has)document.getElementById('salePaid').value=0;updateSaleTotal()};
+const sel=document.getElementById('saleCustomer');
+sel.innerHTML='<option value="">-- Walk-in (Cash) --</option>'+DB.customers.map(c=>`<option value="${c.id}">${c.name}${c.phone?' ('+c.phone+')':''}</option>`).join('');
+sel.onchange=()=>{const has=!!sel.value;document.getElementById('creditFields').style.display=has?'block':'none';if(!has)document.getElementById('salePaid').value=0;updateSaleTotal()};
 }
 function addCustomer(){
-  const name=document.getElementById('cName').value.trim();
-  const phone=document.getElementById('cPhone').value.trim();
-  const address=document.getElementById('cAddress').value.trim();
-  if(!name){toast('Enter customer name');return}
-  DB.customers.push({id:uid(),name,phone,address,createdAt:today()});
-  save();['cName','cPhone','cAddress'].forEach(id=>document.getElementById(id).value='');
-  toast('Customer added ✅');renderCustomers();refreshCustomerDropdown();
+const name=document.getElementById('cName').value.trim();
+const phone=document.getElementById('cPhone').value.trim();
+const address=document.getElementById('cAddress').value.trim();
+if(!name){toast('Enter customer name');return}
+DB.customers.push({id:uid(),name,phone,address,createdAt:today()});
+save();['cName','cPhone','cAddress'].forEach(id=>document.getElementById(id).value='');
+toast('Customer added ✅');renderCustomers();refreshCustomerDropdown();
 }
 function customerBalance(id){
-  const cs=DB.sales.filter(s=>s.customerId===id).reduce((a,s)=>a+(s.due||0),0);
-  const pm=DB.payments.filter(p=>p.customerId===id).reduce((a,p)=>a+p.amount,0);
-  return cs-pm;
+const cs=DB.sales.filter(s=>s.customerId===id).reduce((a,s)=>a+(s.due||0),0);
+const pm=DB.payments.filter(p=>p.customerId===id).reduce((a,p)=>a+p.amount,0);
+return cs-pm;
 }
 function renderCustomers(){
-  const q=(document.getElementById('searchCustomer').value||'').toLowerCase();
-  const list=DB.customers.filter(c=>c.name.toLowerCase().includes(q)||(c.phone||'').includes(q));
-  const c=document.getElementById('customersList');
-  if(!list.length){c.innerHTML='<div class="empty">No customers yet.</div>';return}
-  c.innerHTML=list.map(cust=>{
-    const bal=customerBalance(cust.id);
-    const bh=bal>0?`<span class="badge credit">Udhaar: ${fmt(bal)}</span>`:'<span class="badge ok">Clear</span>';
-    return `<div class="item-line" style="flex-direction:column;align-items:stretch">
-      <div class="info"><b>${cust.name}</b> ${cust.phone?`<small style="display:inline">📞 ${cust.phone}</small>`:''}
-        <small>${cust.address||''}</small>
-        <div style="margin-top:4px">${bh}</div>
-      </div>
-      <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
-        <button class="btn green small" onclick="openPaymentModal('${cust.id}')">💵 Payment</button>
-        <button class="btn small" onclick="viewCustomerHistory('${cust.id}')">📋 History</button>
-        <button class="btn red small" onclick="deleteCustomer('${cust.id}')">🗑️</button>
-      </div>
-      <div id="history-${cust.id}" style="display:none;margin-top:8px"></div>
-    </div>`;
-  }).join('');
+const q=(document.getElementById('searchCustomer').value||'').toLowerCase();
+const list=DB.customers.filter(c=>c.name.toLowerCase().includes(q)||(c.phone||'').includes(q));
+const c=document.getElementById('customersList');
+if(!list.length){c.innerHTML='<div class="empty">No customers yet.</div>';return}
+c.innerHTML=list.map(cust=>{
+const bal=customerBalance(cust.id);
+const bh=bal>0?`<span class="badge credit">Udhaar: ${fmt(bal)}</span>`:'<span class="badge ok">Clear</span>';
+return `<div class="item-line" style="flex-direction:column;align-items:stretch">
+<div class="info"><b>${cust.name}</b> ${cust.phone?`<small style="display:inline">📞 ${cust.phone}</small>`:''}
+<small>${cust.address||''}</small>
+<div style="margin-top:4px">${bh}</div>
+</div>
+<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+<button class="btn green small" onclick="openPaymentModal('${cust.id}')">💵 Payment</button>
+<button class="btn small" onclick="viewCustomerHistory('${cust.id}')">📋 History</button>
+<button class="btn red small" onclick="deleteCustomer('${cust.id}')">🗑️</button>
+</div>
+<div id="history-${cust.id}" style="display:none;margin-top:8px"></div>
+</div>`;
+}).join('');
 }
 function deleteCustomer(id){
-  const bal=customerBalance(id);
-  if(bal!==0&&!confirm('Outstanding: '+fmt(bal)+'. Delete anyway?'))return;
-  if(!confirm('Delete customer?'))return;
-  DB.customers=DB.customers.filter(c=>c.id!==id);save();renderCustomers();refreshCustomerDropdown();
+const bal=customerBalance(id);
+if(bal!==0&&!confirm('Outstanding: '+fmt(bal)+'. Delete anyway?'))return;
+if(!confirm('Delete customer?'))return;
+DB.customers=DB.customers.filter(c=>c.id!==id);save();renderCustomers();refreshCustomerDropdown();
 }
 function openPaymentModal(id){
-  const c=DB.customers.find(x=>x.id===id);if(!c)return;
-  const bal=customerBalance(id);
-  const inp=prompt(`Payment from ${c.name}\nOutstanding: ${fmt(bal)}\n\nEnter amount (Rs):`,'');
-  if(inp===null)return;
-  const amt=parseFloat(inp);if(!amt||amt<=0){toast('Invalid amount');return}
-  DB.payments.push({id:uid(),customerId:id,amount:amt,date:today()});
-  save();renderCustomers();toast('Payment recorded ✅');renderDashboard();
+const c=DB.customers.find(x=>x.id===id);if(!c)return;
+const bal=customerBalance(id);
+const inp=prompt(`Payment from ${c.name}\nOutstanding: ${fmt(bal)}\n\nEnter amount (Rs):`,'');
+if(inp===null)return;
+const amt=parseFloat(inp);if(!amt||amt<=0){toast('Invalid amount');return}
+DB.payments.push({id:uid(),customerId:id,amount:amt,date:today()});
+save();renderCustomers();toast('Payment recorded ✅');renderDashboard();
 }
 function viewCustomerHistory(id){
-  const d=document.getElementById('history-'+id);if(!d)return;
-  if(d.style.display==='block'){d.style.display='none';return}
-  const sales=DB.sales.filter(s=>s.customerId===id).reverse();
-  const pays=DB.payments.filter(p=>p.customerId===id).reverse();
-  let h='<div style="background:#f9f9f9;padding:8px;border-radius:8px;font-size:.78rem"><b>Sales:</b>';
-  h+=sales.length?sales.map(s=>`<div style="padding:3px 0;border-bottom:1px solid #eee">${s.date} — ${s.name} × ${s.qty} = ${fmt(s.total)} ${s.due>0?`<span style="color:#eb3349">(Due ${fmt(s.due)})</span>`:'<span style="color:#11998e">(Paid)</span>'}</div>`).join(''):'<div style="color:#999">None</div>';
-  h+='<b style="display:block;margin-top:6px">Payments:</b>';
-  h+=pays.length?pays.map(p=>`<div style="padding:3px 0;border-bottom:1px solid #eee">${p.date} — ${fmt(p.amount)}</div>`).join(''):'<div style="color:#999">None</div>';
-  h+='</div>';d.innerHTML=h;d.style.display='block';
+const d=document.getElementById('history-'+id);if(!d)return;
+if(d.style.display==='block'){d.style.display='none';return}
+const sales=DB.sales.filter(s=>s.customerId===id).reverse();
+const pays=DB.payments.filter(p=>p.customerId===id).reverse();
+let h='<div style="background:#f9f9f9;padding:8px;border-radius:8px;font-size:.78rem"><b>Sales:</b>';
+h+=sales.length?sales.map(s=>`<div style="padding:3px 0;border-bottom:1px solid #eee">${s.date} — ${s.name} × ${s.qty} = ${fmt(s.total)} ${s.due>0?`<span style="color:#eb3349">(Due ${fmt(s.due)})</span>`:'<span style="color:#11998e">(Paid)</span>'}</div>`).join(''):'<div style="color:#999">None</div>';
+h+='<b style="display:block;margin-top:6px">Payments:</b>';
+h+=pays.length?pays.map(p=>`<div style="padding:3px 0;border-bottom:1px solid #eee">${p.date} — ${fmt(p.amount)}</div>`).join(''):'<div style="color:#999">None</div>';
+h+='</div>';d.innerHTML=h;d.style.display='block';
 }
 
-/* ===== SALE ===== */
 function updateSaleTotal(){
-  const qty=parseFloat(document.getElementById('saleQty').value)||0;
-  const price=parseFloat(document.getElementById('salePrice').value)||0;
-  const disc=parseFloat(document.getElementById('saleDiscount').value)||0;
-  const total=Math.max(0,qty*price-disc);
-  document.getElementById('saleTotalDisplay').textContent=fmt(total);
-  const cid=document.getElementById('saleCustomer').value;
-  const paid=parseFloat(document.getElementById('salePaid').value)||0;
-  const due=cid?Math.max(0,total-paid):0;
-  document.getElementById('dueDisplay').textContent=fmt(due);
+const qty=parseFloat(document.getElementById('saleQty').value)||0;
+const price=parseFloat(document.getElementById('salePrice').value)||0;
+const disc=parseFloat(document.getElementById('saleDiscount').value)||0;
+const total=Math.max(0,qty*price-disc);
+document.getElementById('saleTotalDisplay').textContent=fmt(total);
+const cid=document.getElementById('saleCustomer').value;
+const paid=parseFloat(document.getElementById('salePaid').value)||0;
+const due=cid?Math.max(0,total-paid):0;
+document.getElementById('dueDisplay').textContent=fmt(due);
 }
 function addSale(){
-  const pid=document.getElementById('saleProduct').value;
-  const qty=parseFloat(document.getElementById('saleQty').value)||0;
-  const price=parseFloat(document.getElementById('salePrice').value)||0;
-  const disc=parseFloat(document.getElementById('saleDiscount').value)||0;
-  const cid=document.getElementById('saleCustomer').value;
-  const paid=parseFloat(document.getElementById('salePaid').value)||0;
-  if(!pid||qty<=0){toast('Select product & quantity');return}
-  const p=DB.products.find(x=>x.id===pid);if(!p)return;
-  if(p.stock<qty){toast('Not enough stock!');return}
-  const total=qty*price-disc;
-  if(cid&&paid>total){toast('Paid cannot exceed total');return}
-  p.stock-=qty;
-  const cost=qty*p.purchasePrice,profit=total-cost;
-  const due=cid?(total-paid):0;
-  const paidAmt=cid?paid:total;
-  const sid=uid();
-  DB.sales.push({id:sid,productId:pid,code:p.code,name:p.name,qty,price,discount:disc,total,cost,profit,date:today(),customerId:cid||null,paid:paidAmt,due});
-  save();
-  document.getElementById('saleQty').value=1;
-  document.getElementById('saleDiscount').value=0;
-  document.getElementById('salePrice').value='';
-  document.getElementById('salePaid').value=0;
-  document.getElementById('saleCustomer').value='';
-  document.getElementById('creditFields').style.display='none';
-  document.getElementById('saleProduct').value='';
-  document.getElementById('saleProductSearch').value='';
-  updateSaleTotal();renderSales();
-  toast('Sale recorded ✅'+(due>0?' (Udhaar: '+fmt(due)+')':''));
-  setTimeout(()=>showInvoice(sid),300);
+const pid=document.getElementById('saleProduct').value;
+const qty=parseFloat(document.getElementById('saleQty').value)||0;
+const price=parseFloat(document.getElementById('salePrice').value)||0;
+const disc=parseFloat(document.getElementById('saleDiscount').value)||0;
+const cid=document.getElementById('saleCustomer').value;
+const paid=parseFloat(document.getElementById('salePaid').value)||0;
+if(!pid||qty<=0){toast('Select product & quantity');return}
+const p=DB.products.find(x=>x.id===pid);if(!p)return;
+if(p.stock<qty){toast('Not enough stock!');return}
+const total=qty*price-disc;
+if(cid&&paid>total){toast('Paid cannot exceed total');return}
+p.stock-=qty;
+const cost=qty*p.purchasePrice,profit=total-cost;
+const due=cid?(total-paid):0;
+const paidAmt=cid?paid:total;
+const sid=uid();
+DB.sales.push({id:sid,productId:pid,code:p.code,name:p.name,qty,price,discount:disc,total,cost,profit,date:today(),customerId:cid||null,paid:paidAmt,due});
+save();
+document.getElementById('saleQty').value=1;
+document.getElementById('saleDiscount').value=0;
+document.getElementById('salePrice').value='';
+document.getElementById('salePaid').value=0;
+document.getElementById('saleCustomer').value='';
+document.getElementById('creditFields').style.display='none';
+document.getElementById('saleProduct').value='';
+document.getElementById('saleProductSearch').value='';
+updateSaleTotal();renderSales();
+toast('Sale recorded ✅'+(due>0?' (Udhaar: '+fmt(due)+')':''));
+setTimeout(()=>showInvoice(sid),300);
 }
 function renderSales(){
-  const c=document.getElementById('saleList');
-  const todays=DB.sales.filter(s=>s.date===today()).reverse();
-  if(!todays.length){c.innerHTML='<div class="empty">No sales today.</div>';return}
-  c.innerHTML=todays.map(x=>{
-    const cust=x.customerId?DB.customers.find(c=>c.id===x.customerId):null;
-    return `<div class="item-line"><div class="info"><b>${x.name}</b> (${x.code})
-      <small>Qty: ${x.qty} × ${fmt(x.price)}${x.discount?' - Disc '+fmt(x.discount):''} = <b>${fmt(x.total)}</b> · Profit: ${fmt(x.profit)}</small>
-      ${cust?`<small>👤 ${cust.name}${x.due>0?' · <span class="badge credit">Due '+fmt(x.due)+'</span>':' · Paid'}</small>`:''}
-      <button class="btn invoice small" onclick="showInvoice('${x.id}')" style="margin-top:4px">🧾 Invoice</button>
-    </div></div>`;
-  }).join('');
+const c=document.getElementById('saleList');
+const todays=DB.sales.filter(s=>s.date===today()).reverse();
+if(!todays.length){c.innerHTML='<div class="empty">No sales today.</div>';return}
+c.innerHTML=todays.map(x=>{
+const cust=x.customerId?DB.customers.find(c=>c.id===x.customerId):null;
+return `<div class="item-line"><div class="info"><b>${x.name}</b> (${x.code})
+<small>Qty: ${x.qty} × ${fmt(x.price)}${x.discount?' - Disc '+fmt(x.discount):''} = <b>${fmt(x.total)}</b> · Profit: ${fmt(x.profit)}</small>
+${cust?`<small>👤 ${cust.name}${x.due>0?' · <span class="badge credit">Due '+fmt(x.due)+'</span>':' · Paid'}</small>`:''}
+<button class="btn invoice small" onclick="showInvoice('${x.id}')" style="margin-top:4px">🧾 Invoice</button>
+</div></div>`;
+}).join('');
 }
 
-/* ===== INVOICE & RATE LIST ===== */
 function openPrint(){document.getElementById('printScreen').classList.add('show');document.getElementById('printScreen').scrollTop=0}
 function closePrint(){document.getElementById('printScreen').classList.remove('show')}
 function showInvoice(saleId){
-  try{
-    const sale=DB.sales.find(s=>s.id===saleId);if(!sale){toast('Sale not found');return}
-    const cust=sale.customerId?DB.customers.find(c=>c.id===sale.customerId):null;
-    const shop=DB.shopInfo||{};
-    const invNo='INV-'+sale.id.slice(-6).toUpperCase();
-    document.getElementById('printPaper').innerHTML=`
-      <div class="inv-head">
-        <div><div class="shop-name">${shop.name||'My Mobile Accessories Shop'}</div>
-        <div class="shop-info">${shop.address?shop.address+'<br>':''}${shop.phone?'📞 '+shop.phone:''}</div></div>
-        <div class="inv-title"><h2>INVOICE</h2><div><b>${invNo}</b> · Date: ${sale.date}</div></div>
-      </div>
-      <div class="inv-meta">
-        <div><b>Bill To:</b> ${cust?cust.name:'Walk-in Customer'}${cust&&cust.phone?' · 📞 '+cust.phone:''}${cust&&cust.address?'<br>'+cust.address:''}</div>
-        <div>${sale.due>0?'<span class="due-stamp">UDHAAR</span>':'<span class="paid-stamp">PAID</span>'}</div>
-      </div>
-      <table class="items">
-        <thead><tr><th>#</th><th>Item</th><th>Code</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead>
-        <tbody><tr><td>1</td><td>${sale.name}</td><td>${sale.code}</td><td>${sale.qty}</td><td>${fmt(sale.price)}</td><td>${fmt(sale.qty*sale.price)}</td></tr></tbody>
-      </table>
-      <div class="inv-totals"><table>
-        <tr><td>Subtotal:</td><td>${fmt(sale.qty*sale.price)}</td></tr>
-        ${sale.discount>0?`<tr><td>Discount:</td><td>- ${fmt(sale.discount)}</td></tr>`:''}
-        <tr class="grand"><td><b>Total:</b></td><td>${fmt(sale.total)}</td></tr>
-        <tr><td>Paid:</td><td>${fmt(sale.paid)}</td></tr>
-        ${sale.due>0?`<tr style="color:#eb3349"><td><b>Balance Due:</b></td><td>${fmt(sale.due)}</td></tr>`:''}
-      </table></div>
-      <div class="inv-foot">Thank you! — ${shop.name||''} ${shop.phone?'· '+shop.phone:''}</div>`;
-    openPrint();
-  }catch(e){toast('Invoice error: '+e.message)}
+try{
+const sale=DB.sales.find(s=>s.id===saleId);if(!sale){toast('Sale not found');return}
+const cust=sale.customerId?DB.customers.find(c=>c.id===sale.customerId):null;
+const shop=DB.shopInfo||{};
+const invNo='INV-'+sale.id.slice(-6).toUpperCase();
+document.getElementById('printPaper').innerHTML=`
+<div class="inv-head">
+<div><div class="shop-name">${shop.name||'My Mobile Accessories Shop'}</div>
+<div class="shop-info">${shop.address?shop.address+'<br>':''}${shop.phone?'📞 '+shop.phone:''}</div></div>
+<div class="inv-title"><h2>INVOICE</h2><div><b>${invNo}</b> · Date: ${sale.date}</div></div>
+</div>
+<div class="inv-meta">
+<div><b>Bill To:</b> ${cust?cust.name:'Walk-in Customer'}${cust&&cust.phone?' · 📞 '+cust.phone:''}${cust&&cust.address?'<br>'+cust.address:''}</div>
+<div>${sale.due>0?'<span class="due-stamp">UDHAAR</span>':'<span class="paid-stamp">PAID</span>'}</div>
+</div>
+<table class="items">
+<thead><tr><th>#</th><th>Item</th><th>Code</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead>
+<tbody><tr><td>1</td><td>${sale.name}</td><td>${sale.code}</td><td>${sale.qty}</td><td>${fmt(sale.price)}</td><td>${fmt(sale.qty*sale.price)}</td></tr></tbody>
+</table>
+<div class="inv-totals"><table>
+<tr><td>Subtotal:</td><td>${fmt(sale.qty*sale.price)}</td></tr>
+${sale.discount>0?`<tr><td>Discount:</td><td>- ${fmt(sale.discount)}</td></tr>`:''}
+<tr class="grand"><td><b>Total:</b></td><td>${fmt(sale.total)}</td></tr>
+<tr><td>Paid:</td><td>${fmt(sale.paid)}</td></tr>
+${sale.due>0?`<tr style="color:#eb3349"><td><b>Balance Due:</b></td><td>${fmt(sale.due)}</td></tr>`:''}
+</table></div>
+<div class="inv-foot">Thank you! — ${shop.name||''} ${shop.phone?'· '+shop.phone:''}</div>`;
+openPrint();
+}catch(e){toast('Invoice error: '+e.message)}
 }
 function showRateList(){
-  if(!DB.products.length){toast('No products to print');return}
-  const shop=DB.shopInfo||{};
-  const sorted=[...DB.products].sort((a,b)=>a.name.localeCompare(b.name));
-  document.getElementById('printPaper').innerHTML=`
-    <div class="inv-head">
-      <div><div class="shop-name">${shop.name||'My Mobile Accessories Shop'}</div>
-      <div class="shop-info">${shop.address?shop.address+'<br>':''}${shop.phone?'📞 '+shop.phone:''}</div></div>
-      <div class="inv-title"><h2>RATE LIST / ریٹ لسٹ</h2><div>Date: ${today()}</div></div>
-    </div>
-    <table class="items">
-      <thead><tr><th>#</th><th>Product</th><th>Code</th><th>Category</th><th>Rate (Rs)</th><th>Stock</th></tr></thead>
-      <tbody>${sorted.map((p,i)=>`<tr>
-        <td>${i+1}</td><td>${p.name}</td><td>${p.code}</td><td>${p.category||'-'}</td>
-        <td><b>${fmt(p.salePrice)}</b></td><td>${p.stock>0?p.stock:'Out'}</td></tr>`).join('')}</tbody>
-    </table>
-    <div class="inv-foot">Total Products: ${sorted.length} — ${shop.name||''} ${shop.phone?'· '+shop.phone:''}</div>`;
-  openPrint();
+if(!DB.products.length){toast('No products to print');return}
+const shop=DB.shopInfo||{};
+const sorted=[...DB.products].sort((a,b)=>a.name.localeCompare(b.name));
+document.getElementById('printPaper').innerHTML=`
+<div class="inv-head">
+<div><div class="shop-name">${shop.name||'My Mobile Accessories Shop'}</div>
+<div class="shop-info">${shop.address?shop.address+'<br>':''}${shop.phone?'📞 '+shop.phone:''}</div></div>
+<div class="inv-title"><h2>RATE LIST / ریٹ لسٹ</h2><div>Date: ${today()}</div></div>
+</div>
+<table class="items">
+<thead><tr><th>#</th><th>Product</th><th>Code</th><th>Category</th><th>Rate (Rs)</th><th>Stock</th></tr></thead>
+<tbody>${sorted.map((p,i)=>`<tr><td>${i+1}</td><td>${p.name}</td><td>${p.code}</td><td>${p.category||'-'}</td><td><b>${fmt(p.salePrice)}</b></td><td>${p.stock>0?p.stock:'Out'}</td></tr>`).join('')}</tbody>
+</table>
+<div class="inv-foot">Total Products: ${sorted.length} — ${shop.name||''} ${shop.phone?'· '+shop.phone:''}</div>`;
+openPrint();
 }
 
-/* ===== EXPENSES ===== */
 function addExpense(){
-  const title=document.getElementById('expTitle').value.trim();
-  const amount=parseFloat(document.getElementById('expAmount').value)||0;
-  const note=document.getElementById('expNote').value.trim();
-  if(!title||amount<=0){toast('Enter title & amount');return}
-  DB.expenses.push({id:uid(),title,amount,note,date:today()});save();
-  ['expTitle','expAmount','expNote'].forEach(id=>document.getElementById(id).value='');
-  renderExpenses();toast('Expense added ✅');
+const title=document.getElementById('expTitle').value.trim();
+const amount=parseFloat(document.getElementById('expAmount').value)||0;
+const note=document.getElementById('expNote').value.trim();
+if(!title||amount<=0){toast('Enter title & amount');return}
+DB.expenses.push({id:uid(),title,amount,note,date:today()});save();
+['expTitle','expAmount','expNote'].forEach(id=>document.getElementById(id).value='');
+renderExpenses();toast('Expense added ✅');
 }
 function renderExpenses(){
-  const c=document.getElementById('expenseList');
-  if(!DB.expenses.length){c.innerHTML='<div class="empty">No expenses yet.</div>';return}
-  c.innerHTML=[...DB.expenses].reverse().map(x=>`
-    <div class="item-line"><div class="info"><b>${x.title}</b>
-      <small>${fmt(x.amount)} · ${x.date}${x.note?' · '+x.note:''}</small></div>
-    <button class="btn red small" onclick="deleteExpense('${x.id}')">✕</button></div>`).join('');
+const c=document.getElementById('expenseList');
+if(!DB.expenses.length){c.innerHTML='<div class="empty">No expenses yet.</div>';return}
+c.innerHTML=[...DB.expenses].reverse().map(x=>`<div class="item-line"><div class="info"><b>${x.title}</b><small>${fmt(x.amount)} · ${x.date}${x.note?' · '+x.note:''}</small></div><button class="btn red small" onclick="deleteExpense('${x.id}')">✕</button></div>`).join('');
 }
 function deleteExpense(id){if(!confirm('Delete expense?'))return;DB.expenses=DB.expenses.filter(e=>e.id!==id);save();renderExpenses()}
 
-/* ===== DASHBOARD ===== */
 function renderDashboard(){
-  const t=today();
-  const ts=DB.sales.filter(s=>s.date===t).reduce((a,s)=>a+s.total,0);
-  const tp=DB.sales.filter(s=>s.date===t).reduce((a,s)=>a+s.profit,0);
-  const tpur=DB.purchases.filter(p=>p.date===t).reduce((a,p)=>a+p.total,0);
-  const texp=DB.expenses.filter(e=>e.date===t).reduce((a,e)=>a+e.amount,0);
-  const sv=DB.products.reduce((a,p)=>a+p.stock*p.purchasePrice,0);
-  const tsa=DB.sales.reduce((a,s)=>a+s.total,0);
-  const tpr=DB.sales.reduce((a,s)=>a+s.profit,0)-DB.expenses.reduce((a,e)=>a+e.amount,0);
-  const ls=DB.products.filter(p=>p.stock<=p.threshold);
-  const tu=DB.customers.reduce((a,c)=>a+customerBalance(c.id),0);
-  document.getElementById('dTodaySales').textContent=fmt(ts);
-  document.getElementById('dTodayProfit').textContent=fmt(tp-texp);
-  document.getElementById('dTodayPurchase').textContent=fmt(tpur);
-  document.getElementById('dStockValue').textContent=fmt(sv);
-  document.getElementById('dTotalSales').textContent=fmt(tsa);
-  document.getElementById('dTotalProfit').textContent=fmt(tpr);
-  document.getElementById('dTotalProducts').textContent=DB.products.length;
-  document.getElementById('dLowStockCount').textContent=ls.length;
-  document.getElementById('dTotalUdhaar').textContent=fmt(tu);
-  document.getElementById('dTotalCustomers').textContent=DB.customers.length;
-  const ab=document.getElementById('lowStockAlert');
-  if(ls.length){ab.style.display='block';ab.innerHTML=`⚠️ <b>${ls.length} product(s) low on stock!</b>`}else{ab.style.display='none'}
-  const lc=document.getElementById('lowStockList');
-  lc.innerHTML=ls.length?ls.map(p=>`<div class="item-line"><div class="info"><b>${p.name}</b> (${p.code})<small class="low-stock">Stock: ${p.stock} (threshold: ${p.threshold})</small></div></div>`).join(''):'<div class="empty">All stock OK ✅</div>';
+const t=today();
+const ts=DB.sales.filter(s=>s.date===t).reduce((a,s)=>a+s.total,0);
+const tp=DB.sales.filter(s=>s.date===t).reduce((a,s)=>a+s.profit,0);
+const tpur=DB.purchases.filter(p=>p.date===t).reduce((a,p)=>a+p.total,0);
+const texp=DB.expenses.filter(e=>e.date===t).reduce((a,e)=>a+e.amount,0);
+const sv=DB.products.reduce((a,p)=>a+p.stock*p.purchasePrice,0);
+const tsa=DB.sales.reduce((a,s)=>a+s.total,0);
+const tpr=DB.sales.reduce((a,s)=>a+s.profit,0)-DB.expenses.reduce((a,e)=>a+e.amount,0);
+const ls=DB.products.filter(p=>p.stock<=p.threshold);
+const tu=DB.customers.reduce((a,c)=>a+customerBalance(c.id),0);
+document.getElementById('dTodaySales').textContent=fmt(ts);
+document.getElementById('dTodayProfit').textContent=fmt(tp-texp);
+document.getElementById('dTodayPurchase').textContent=fmt(tpur);
+document.getElementById('dStockValue').textContent=fmt(sv);
+document.getElementById('dTotalSales').textContent=fmt(tsa);
+document.getElementById('dTotalProfit').textContent=fmt(tpr);
+document.getElementById('dTotalProducts').textContent=DB.products.length;
+document.getElementById('dLowStockCount').textContent=ls.length;
+document.getElementById('dTotalUdhaar').textContent=fmt(tu);
+document.getElementById('dTotalCustomers').textContent=DB.customers.length;
+const ab=document.getElementById('lowStockAlert');
+if(ls.length){ab.style.display='block';ab.innerHTML=`⚠️ <b>${ls.length} product(s) low on stock!</b>`}else{ab.style.display='none'}
+const lc=document.getElementById('lowStockList');
+lc.innerHTML=ls.length?ls.map(p=>`<div class="item-line"><div class="info"><b>${p.name}</b> (${p.code})<small class="low-stock">Stock: ${p.stock} (threshold: ${p.threshold})</small></div></div>`).join(''):'<div class="empty">All stock OK ✅</div>';
 }
 
-/* ===== REPORTS ===== */
 let reportRange='today';
 function setReportRange(r,b){reportRange=r;document.querySelectorAll('#reports .tabs-small button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderReport()}
 function inRange(ds,r){
-  if(r==='all')return true;
-  const d=new Date(ds+'T00:00:00'),now=new Date();
-  if(r==='today')return ds===today();
-  if(r==='week'){const w=new Date(now);w.setDate(w.getDate()-6);return d>=w}
-  if(r==='month')return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
-  return true;
+if(r==='all')return true;
+const d=new Date(ds+'T00:00:00'),now_=new Date();
+if(r==='today')return ds===today();
+if(r==='week'){const w=new Date(now_);w.setDate(w.getDate()-6);return d>=w}
+if(r==='month')return d.getMonth()===now_.getMonth()&&d.getFullYear()===now_.getFullYear();
+return true;
 }
 function renderReport(){
-  const sales=DB.sales.filter(s=>inRange(s.date,reportRange));
-  const purchases=DB.purchases.filter(p=>inRange(p.date,reportRange));
-  const expenses=DB.expenses.filter(e=>inRange(e.date,reportRange));
-  const payments=DB.payments.filter(p=>inRange(p.date,reportRange));
-  const tS=sales.reduce((a,s)=>a+s.total,0),tP=sales.reduce((a,s)=>a+s.profit,0);
-  const tPur=purchases.reduce((a,p)=>a+p.total,0),tE=expenses.reduce((a,e)=>a+e.amount,0);
-  const tPay=payments.reduce((a,p)=>a+p.amount,0),net=tP-tE;
-  const by={};sales.forEach(s=>{by[s.date]=by[s.date]||{s:0,p:0};by[s.date].s+=s.total;by[s.date].p+=s.profit});
-  const dates=Object.keys(by).sort().reverse();
-  let h=`
-    <div class="grid" style="margin-bottom:10px">
-      <div class="stat green"><div class="label">Total Sales</div><div class="value">${fmt(tS)}</div></div>
-      <div class="stat orange"><div class="label">Gross Profit</div><div class="value">${fmt(tP)}</div></div>
-      <div class="stat"><div class="label">Purchases</div><div class="value">${fmt(tPur)}</div></div>
-      <div class="stat red"><div class="label">Expenses</div><div class="value">${fmt(tE)}</div></div>
-      <div class="stat green"><div class="label">Udhaar Payments</div><div class="value">${fmt(tPay)}</div></div>
-    </div>
-    <div class="stat green" style="margin-bottom:10px"><div class="label">Net Profit</div><div class="value">${fmt(net)}</div></div>`;
-  if(!dates.length)h+='<div class="empty">No sales in this period.</div>';
-  else{h+='<table><thead><tr><th>Date</th><th>Sales</th><th>Profit</th></tr></thead><tbody>';
-    dates.forEach(d=>{h+=`<tr><td>${d}</td><td>${fmt(by[d].s)}</td><td>${fmt(by[d].p)}</td></tr>`});
-    h+='</tbody></table>';}
-  document.getElementById('reportContent').innerHTML=h;
+const sales=DB.sales.filter(s=>inRange(s.date,reportRange));
+const purchases=DB.purchases.filter(p=>inRange(p.date,reportRange));
+const expenses=DB.expenses.filter(e=>inRange(e.date,reportRange));
+const payments=DB.payments.filter(p=>inRange(p.date,reportRange));
+const tS=sales.reduce((a,s)=>a+s.total,0),tP=sales.reduce((a,s)=>a+s.profit,0);
+const tPur=purchases.reduce((a,p)=>a+p.total,0),tE=expenses.reduce((a,e)=>a+e.amount,0);
+const tPay=payments.reduce((a,p)=>a+p.amount,0),net=tP-tE;
+const by={};sales.forEach(s=>{by[s.date]=by[s.date]||{s:0,p:0};by[s.date].s+=s.total;by[s.date].p+=s.profit});
+const dates=Object.keys(by).sort().reverse();
+let h=`<div class="grid" style="margin-bottom:10px">
+<div class="stat green"><div class="label">Total Sales</div><div class="value">${fmt(tS)}</div></div>
+<div class="stat orange"><div class="label">Gross Profit</div><div class="value">${fmt(tP)}</div></div>
+<div class="stat"><div class="label">Purchases</div><div class="value">${fmt(tPur)}</div></div>
+<div class="stat red"><div class="label">Expenses</div><div class="value">${fmt(tE)}</div></div>
+<div class="stat green"><div class="label">Udhaar Payments</div><div class="value">${fmt(tPay)}</div></div>
+</div>
+<div class="stat green" style="margin-bottom:10px"><div class="label">Net Profit</div><div class="value">${fmt(net)}</div></div>`;
+if(!dates.length)h+='<div class="empty">No sales in this period.</div>';
+else{h+='<table><thead><tr><th>Date</th><th>Sales</th><th>Profit</th></tr></thead><tbody>';
+dates.forEach(d=>{h+=`<tr><td>${d}</td><td>${fmt(by[d].s)}</td><td>${fmt(by[d].p)}</td></tr>`});
+h+='</tbody></table>';}
+document.getElementById('reportContent').innerHTML=h;
 }
 
-/* ===== SHOP INFO / BACKUP ===== */
 function loadShopInfo(){document.getElementById('shopName').value=DB.shopInfo.name||'';document.getElementById('shopAddress').value=DB.shopInfo.address||'';document.getElementById('shopPhone').value=DB.shopInfo.phone||''}
 function saveShopInfo(){
-  DB.shopInfo.name=document.getElementById('shopName').value.trim();
-  DB.shopInfo.address=document.getElementById('shopAddress').value.trim();
-  DB.shopInfo.phone=document.getElementById('shopPhone').value.trim();
-  save();toast('Shop info saved ✅');
+DB.shopInfo.name=document.getElementById('shopName').value.trim();
+DB.shopInfo.address=document.getElementById('shopAddress').value.trim();
+DB.shopInfo.phone=document.getElementById('shopPhone').value.trim();
+save();toast('Shop info saved ✅');
 }
 function exportData(){
-  const b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
-  const u=URL.createObjectURL(b);const a=document.createElement('a');
-  a.href=u;a.download='shop-backup-'+today()+'.json';a.click();URL.revokeObjectURL(u);
-  toast('Backup downloaded ✅');
+const b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+const u=URL.createObjectURL(b);const a=document.createElement('a');
+a.href=u;a.download='shop-backup-'+today()+'.json';a.click();URL.revokeObjectURL(u);
+toast('Backup downloaded ✅');
 }
 function importData(ev){
-  const f=ev.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=e=>{try{
-    const d=JSON.parse(e.target.result);if(!d.products)throw new Error('Invalid');
-    if(!confirm('This will REPLACE all data. Continue?'))return;
-    DB=d;DB.products=DB.products||[];DB.purchases=DB.purchases||[];DB.sales=DB.sales||[];
-    DB.expenses=DB.expenses||[];DB.customers=DB.customers||[];DB.payments=DB.payments||[];
-    DB.shopInfo=DB.shopInfo||{name:'',address:'',phone:''};
-    save();renderDashboard();renderProducts();renderPurchases();renderSales();renderCustomers();renderExpenses();
-    refreshCustomerDropdown();toast('Data restored ✅');
-  }catch(err){alert('Invalid backup file')}};
-  r.readAsText(f);ev.target.value='';
+const f=ev.target.files[0];if(!f)return;
+const r=new FileReader();
+r.onload=e=>{try{
+const d=JSON.parse(e.target.result);if(!d.products)throw new Error('Invalid');
+if(!confirm('This will REPLACE all data. Continue?'))return;
+DB=d;DB.products=DB.products||[];DB.purchases=DB.purchases||[];DB.sales=DB.sales||[];
+DB.expenses=DB.expenses||[];DB.customers=DB.customers||[];DB.payments=DB.payments||[];
+DB.shopInfo=DB.shopInfo||{name:'',address:'',phone:''};
+save();renderDashboard();renderProducts();renderPurchases();renderSales();renderCustomers();renderExpenses();
+refreshCustomerDropdown();toast('Data restored ✅');
+}catch(err){alert('Invalid backup file')}};
+r.readAsText(f);ev.target.value='';
 }
 function resetData(){
-  if(!confirm('Delete ALL data?'))return;
-  if(!confirm('Are you REALLY sure?'))return;
-  DB={products:[],purchases:[],sales:[],expenses:[],customers:[],payments:[],shopInfo:{name:'',address:'',phone:''}};
-  save();renderDashboard();renderProducts();renderPurchases();renderSales();renderCustomers();renderExpenses();
-  refreshCustomerDropdown();toast('All data cleared');
+if(!confirm('Delete ALL data?'))return;
+if(!confirm('Are you REALLY sure?'))return;
+DB={products:[],purchases:[],sales:[],expenses:[],customers:[],payments:[],shopInfo:{name:'',address:'',phone:''}};
+save();renderDashboard();renderProducts();renderPurchases();renderSales();renderCustomers();renderExpenses();
+refreshCustomerDropdown();toast('All data cleared');
 }
 
-/* ===== BARCODE SCANNER ===== */
 let nativeDetector=null,videoStream=null,scanLoopId=null,scannerTargetId=null;
 async function openScanner(targetId){
-  scannerTargetId=targetId;
-  if(location.protocol==='file:'){alert('Camera needs HTTPS. Open the GitHub Pages link.');return}
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert('Camera not supported. Try Android Chrome.');return}
-  document.getElementById('scannerModal').classList.add('show');
-  document.getElementById('scannerStatus').textContent='Starting camera…';
-  try{
-    if('BarcodeDetector' in window){
-      let formats=[];
-      try{const s=await BarcodeDetector.getSupportedFormats();formats=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','codabar','itf','qr_code'].filter(f=>s.includes(f))}catch(e){}
-      nativeDetector=formats.length?new BarcodeDetector({formats}):new BarcodeDetector();
-      await startNativeScan();
-    }else{
-      document.getElementById('scannerStatus').textContent='BarcodeDetector not supported. Use Android Chrome.';
-      toast('Use Android Chrome for barcode scanning');
-    }
-  }catch(err){console.error(err);document.getElementById('scannerStatus').textContent='Camera error: '+(err.message||err);toast('Camera permission denied')}
+scannerTargetId=targetId;
+if(location.protocol==='file:'){alert('Camera needs HTTPS. Open the GitHub Pages link.');return}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert('Camera not supported. Try Android Chrome.');return}
+document.getElementById('scannerModal').classList.add('show');
+document.getElementById('scannerStatus').textContent='Starting camera…';
+try{
+if('BarcodeDetector' in window){
+let formats=[];
+try{const s=await BarcodeDetector.getSupportedFormats();formats=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','codabar','itf','qr_code'].filter(f=>s.includes(f))}catch(e){}
+nativeDetector=formats.length?new BarcodeDetector({formats}):new BarcodeDetector();
+await startNativeScan();
+}else{document.getElementById('scannerStatus').textContent='BarcodeDetector not supported. Use Android Chrome.';toast('Use Android Chrome for barcode scanning')}
+}catch(err){console.error(err);document.getElementById('scannerStatus').textContent='Camera error: '+(err.message||err);toast('Camera permission denied')}
 }
 async function startNativeScan(){
-  const v=document.getElementById('scannerVideo');
-  videoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
-  v.srcObject=videoStream;await v.play();
-  document.getElementById('scannerStatus').textContent='Point camera at barcode';
-  const scan=async()=>{
-    if(!videoStream)return;
-    try{const r=await nativeDetector.detect(v);if(r&&r.length){const code=r[0].rawValue;if(code){stopAllScan();handleScannedCode(code);return}}}catch(e){}
-    scanLoopId=requestAnimationFrame(scan);
-  };scan();
+const v=document.getElementById('scannerVideo');
+videoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+v.srcObject=videoStream;await v.play();
+document.getElementById('scannerStatus').textContent='Point camera at barcode';
+const scan=async()=>{
+if(!videoStream)return;
+try{const r=await nativeDetector.detect(v);if(r&&r.length){const code=r[0].rawValue;if(code){stopAllScan();handleScannedCode(code);return}}}catch(e){}
+scanLoopId=requestAnimationFrame(scan);
+};scan();
 }
 function stopAllScan(){
-  if(scanLoopId){cancelAnimationFrame(scanLoopId);scanLoopId=null}
-  if(videoStream){videoStream.getTracks().forEach(t=>t.stop());videoStream=null}
-  const v=document.getElementById('scannerVideo');if(v)v.srcObject=null;
+if(scanLoopId){cancelAnimationFrame(scanLoopId);scanLoopId=null}
+if(videoStream){videoStream.getTracks().forEach(t=>t.stop());videoStream=null}
+const v=document.getElementById('scannerVideo');if(v)v.srcObject=null;
 }
 function closeScanner(){stopAllScan();document.getElementById('scannerModal').classList.remove('show')}
 function handleScannedCode(code){
-  closeScanner();toast('Scanned: '+code);
-  if(scannerTargetId==='pCode'){document.getElementById('pCode').value=code;return}
-  const p=DB.products.find(x=>x.code===code);
-  if(!p){
-    if(scannerTargetId==='purProduct'||scannerTargetId==='saleProduct'){
-      if(confirm('Barcode "'+code+'" not found. Add as new product?')){
-        document.querySelector('nav button[data-tab="products"]').click();
-        document.getElementById('pCode').value=code;document.getElementById('pName').focus();
-      }
-    }return;
-  }
-  if(scannerTargetId==='purProduct')selectPicker('pur',p.id);
-  else if(scannerTargetId==='saleProduct')selectPicker('sale',p.id);
-  toast('Selected: '+p.name);
+closeScanner();toast('Scanned: '+code);
+if(scannerTargetId==='pCode'){document.getElementById('pCode').value=code;return}
+const p=DB.products.find(x=>x.code===code);
+if(!p){
+if(scannerTargetId==='purProduct'||scannerTargetId==='saleProduct'){
+if(confirm('Barcode "'+code+'" not found. Add as new product?')){
+document.querySelector('nav button[data-tab="products"]').click();
+document.getElementById('pCode').value=code;document.getElementById('pName').focus();
+}
+}return;
+}
+if(scannerTargetId==='purProduct')selectPicker('pur',p.id);
+else if(scannerTargetId==='saleProduct')selectPicker('sale',p.id);
+toast('Selected: '+p.name);
 }
 
 if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./sw.js').then(()=>console.log('SW ✅')).catch(e=>console.log('SW err',e));
-  });
+window.addEventListener('load',()=>{
+navigator.serviceWorker.register('./sw.js?v=10').then(()=>console.log('SW ✅')).catch(e=>console.log('SW err',e));
+});
 }
 
 load();renderDashboard();refreshCustomerDropdown();loadShopInfo();updateSaleTotal();
