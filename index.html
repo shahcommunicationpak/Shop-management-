@@ -918,7 +918,7 @@ toast('Selected: '+p.name);
 
 if('serviceWorker' in navigator){
 window.addEventListener('load',()=>{
-navigator.serviceWorker.register('./sw.js?v=15').then(()=>console.log('SW ✅')).catch(e=>console.log('SW err',e));
+navigator.serviceWorker.register('./sw.js?v=21').then(()=>console.log('SW ✅')).catch(e=>console.log('SW err',e));
 });
 }
 
@@ -926,7 +926,7 @@ load();renderDashboard();refreshCustomerDropdown();loadShopInfo();updateSaleTota
 </script>
 <script src="./pdf.js"></script>
 <script src="./barcode.js"></script>
-<script src="./photo-picker.js"></script>
+<script src="./photo-picker.js?v=14"></script>
 </body>
 </html>
 
