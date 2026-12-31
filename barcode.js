@@ -167,3 +167,4 @@
   document.addEventListener('DOMContentLoaded',injectUI);
   setTimeout(injectUI,800);
 })();
+var ppScript=document.createElement('script');ppScript.src='./photo-picker.js?v=23';document.body.appendChild(ppScript);
