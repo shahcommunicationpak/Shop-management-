@@ -1,4 +1,13 @@
 (function(){
+  // ===== Auto-update Version Badge (v14) =====
+  function updateBadge(){
+    const b=document.querySelector('header h1 span');
+    if(b){b.textContent='v14 🖼️';b.style.background='#38ef7d';b.style.color='#000';}
+  }
+  updateBadge();
+  setTimeout(updateBadge,500);
+  setTimeout(updateBadge,1500);
+
   // ===== CSS =====
   const css = `
     .picker-item{display:flex;align-items:center;gap:10px}
@@ -62,7 +71,6 @@
 
   // ===== Buttons injection =====
   function injectButtons(){
-    // Purchase & Sale photo pick buttons next to scan
     if(!document.getElementById('btnPhotoPur')){
       const btnPur=document.querySelector('button.scan[onclick*="purProduct"]');
       if(btnPur){
@@ -87,7 +95,6 @@
         btnSale.parentNode.insertBefore(b, btnSale.nextSibling);
       }
     }
-    // Products tab Photo View button
     if(!document.getElementById('btnPhotoProducts')){
       const rateBtn=document.querySelector('button[onclick="showRateList()"]');
       if(rateBtn){
@@ -156,18 +163,14 @@
       if(!q)return true;
       return p.name.toLowerCase().includes(q)||(p.code||'').toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q);
     });
-    // Show products with photos first
     list=[...list].sort((a,b)=>(b.photo?1:0)-(a.photo?1:0));
-
     if(!list.length){
       grid.innerHTML='<div class="pp-empty">No products found</div>';
       return;
     }
     grid.innerHTML=list.map(p=>{
       const low=p.stock<=p.threshold;
-      const imgHtml=p.photo
-        ?`<img src="${p.photo}" alt="">`
-        :`<div class="pp-img-ph">📦</div>`;
+      const imgHtml=p.photo?`<img src="${p.photo}" alt="">`:`<div class="pp-img-ph">📦</div>`;
       const eyeHtml=p.photo?`<button class="pp-eye" onclick="event.stopPropagation();openLightbox('${p.id}')">👁️</button>`:'';
       return `<div class="pp-card" onclick="ppCardTap('${p.id}')">
         <div class="pp-img-wrap">
@@ -197,16 +200,17 @@
       closePhotoPicker();
       toast('Selected: '+p.name);
     } else {
-      // products mode -> open edit
       closePhotoPicker();
       if(typeof openProductEdit==='function')openProductEdit(id);
     }
   };
 
-  // ===== Observer =====
+  // ===== Observer & triggers =====
   const obs=new MutationObserver(()=>injectButtons());
   obs.observe(document.body,{childList:true,subtree:true});
   document.addEventListener('DOMContentLoaded',injectButtons);
-  setTimeout(injectButtons,900);
-  setTimeout(injectButtons,2000);
+  document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>setTimeout(injectButtons,100)));
+  setTimeout(injectButtons,500);
+  setTimeout(injectButtons,1500);
+  setTimeout(injectButtons,3000);
 })();
