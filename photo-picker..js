@@ -1,16 +1,12 @@
 (function () {
   function setBadge() {
-    var span = document.querySelector("header h1 span");
-    if (span) {
-      span.textContent = "v15 🖼️";
-      span.style.background = "#38ef7d";
-      span.style.color = "#000";
+    var s = document.querySelector("header h1 span");
+    if (s && s.textContent !== "v29 🖼️") {
+      s.textContent = "v29 🖼️";
+      s.style.background = "#38ef7d";
+      s.style.color = "#000";
     }
   }
-  setBadge();
-  setTimeout(setBadge, 500);
-  setTimeout(setBadge, 1500);
-  setTimeout(setBadge, 3000);
 
   var style = document.createElement("style");
   style.textContent = [
@@ -19,7 +15,7 @@
     ".picker-thumb{width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid #ddd;flex:0 0 auto;background:#f0f2f5}",
     ".picker-thumb-ph{display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#aaa}",
     ".btn-photo-pick{background:#00838f;color:#fff}",
-    "#photoPickerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:800;align-items:center;justify-content:center;padding:14px}",
+    "#photoPickerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:850;align-items:center;justify-content:center;padding:14px}",
     "#photoPickerModal.show{display:flex}",
     "#photoPickerModal .pp-content{background:#fff;border-radius:12px;width:100%;max-width:600px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}",
     "#photoPickerModal .pp-head{padding:12px 14px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}",
@@ -41,7 +37,8 @@
     "#photoPickerModal .pp-code{font-size:11px;color:#666}",
     "#photoPickerModal .pp-price{font-weight:bold;color:#11998e;font-size:13px;margin-top:3px}",
     "#photoPickerModal .pp-meta{font-size:11px;color:#666}",
-    "#photoPickerModal .pp-empty{grid-column:1/-1;text-align:center;padding:30px;color:#999}"
+    "#photoPickerModal .pp-empty{grid-column:1/-1;text-align:center;padding:30px;color:#999}",
+    "#products .card:last-child h2{flex-wrap:wrap;gap:4px}"
   ].join("\n");
   document.head.appendChild(style);
 
@@ -188,13 +185,25 @@
 
       var info = document.createElement("div");
       info.className = "pp-info";
-      var nm = document.createElement("div"); nm.className = "pp-name"; nm.textContent = p.name;
-      var cd = document.createElement("div"); cd.className = "pp-code"; cd.textContent = p.code + (p.category ? " · " + p.category : "");
-      var pr = document.createElement("div"); pr.className = "pp-price"; pr.textContent = typeof fmt === "function" ? fmt(p.salePrice) : "Rs " + p.salePrice;
-      var mt = document.createElement("div"); mt.className = "pp-meta"; mt.textContent = "Buy: " + (typeof fmt === "function" ? fmt(p.purchasePrice) : "Rs " + p.purchasePrice);
+      var nm = document.createElement("div");
+      nm.className = "pp-name";
+      nm.textContent = p.name;
+      var cd = document.createElement("div");
+      cd.className = "pp-code";
+      cd.textContent = p.code + (p.category ? " · " + p.category : "");
+      var pr = document.createElement("div");
+      pr.className = "pp-price";
+      pr.textContent = typeof fmt === "function" ? fmt(p.salePrice) : "Rs " + p.salePrice;
+      var mt = document.createElement("div");
+      mt.className = "pp-meta";
+      mt.textContent = "Buy: " + (typeof fmt === "function" ? fmt(p.purchasePrice) : "Rs " + p.purchasePrice);
 
-      info.appendChild(nm); info.appendChild(cd); info.appendChild(pr); info.appendChild(mt);
-      card.appendChild(imgWrap); card.appendChild(info);
+      info.appendChild(nm);
+      info.appendChild(cd);
+      info.appendChild(pr);
+      info.appendChild(mt);
+      card.appendChild(imgWrap);
+      card.appendChild(info);
       grid.appendChild(card);
     });
   }
@@ -217,12 +226,19 @@
     }
   }
 
+  window.openPhotoPicker = openPhotoPicker;
+  window.closePhotoPicker = closePhotoPicker;
+  window.renderPhotoGrid = renderPhotoGrid;
+  window.ppCardTap = ppCardTap;
+
   function injectButtons() {
     if (!document.getElementById("btnPhotoPur")) {
       var btnPur = document.querySelector('button.scan[onclick*="purProduct"]');
       if (btnPur) {
         var b = document.createElement("button");
-        b.id = "btnPhotoPur"; b.className = "btn photo-pick"; b.textContent = "🖼️";
+        b.id = "btnPhotoPur";
+        b.className = "btn photo-pick";
+        b.textContent = "🖼️";
         b.onclick = function () { openPhotoPicker("pur"); };
         btnPur.parentNode.insertBefore(b, btnPur.nextSibling);
       }
@@ -231,7 +247,9 @@
       var btnSale = document.querySelector('button.scan[onclick*="saleProduct"]');
       if (btnSale) {
         var b2 = document.createElement("button");
-        b2.id = "btnPhotoSale"; b2.className = "btn photo-pick"; b2.textContent = "🖼️";
+        b2.id = "btnPhotoSale";
+        b2.className = "btn photo-pick";
+        b2.textContent = "🖼️";
         b2.onclick = function () { openPhotoPicker("sale"); };
         btnSale.parentNode.insertBefore(b2, btnSale.nextSibling);
       }
@@ -240,8 +258,11 @@
       var rateBtn = document.querySelector('button[onclick="showRateList()"]');
       if (rateBtn) {
         var b3 = document.createElement("button");
-        b3.id = "btnPhotoProducts"; b3.className = "btn invoice small";
-        b3.style.background = "#00838f"; b3.style.color = "#fff"; b3.style.marginRight = "4px";
+        b3.id = "btnPhotoProducts";
+        b3.className = "btn invoice small";
+        b3.style.background = "#00838f";
+        b3.style.color = "#fff";
+        b3.style.marginRight = "4px";
         b3.textContent = "🖼️ Photo View";
         b3.onclick = function () { openPhotoPicker("products"); };
         rateBtn.parentNode.insertBefore(b3, rateBtn);
@@ -250,21 +271,40 @@
     setBadge();
   }
 
-  window.openPhotoPicker = openPhotoPicker;
-  window.closePhotoPicker = closePhotoPicker;
-  window.renderPhotoGrid = renderPhotoGrid;
-  window.ppCardTap = ppCardTap;
+  if (typeof window.filterPicker === "function") {
+    var origFilterPicker = window.filterPicker;
+    window.filterPicker = function (mode) {
+      origFilterPicker(mode);
+      try {
+        var listEl = document.getElementById(mode + "PickerList");
+        if (!listEl) return;
+        var items = listEl.querySelectorAll(".picker-item");
+        for (var i = 0; i < items.length; i++) {
+          var item = items[i];
+          if (item.dataset.enh) continue;
+          var oc = item.getAttribute("onclick") || "";
+          var parts = oc.split("'");
+          if (parts.length < 4) continue;
+          var pid = parts[3];
+          var p = DB.products.find(function (x) { return x.id === pid; });
+          if (!p) continue;
+          var old = item.innerHTML;
+          var thumb = p.photo
+            ? '<img class="picker-thumb" src="' + p.photo + '">'
+            : '<div class="picker-thumb picker-thumb-ph">📦</div>';
+          item.innerHTML = thumb + '<div class="picker-text">' + old + "</div>";
+          item.dataset.enh = "1";
+        }
+      } catch (e) {}
+    };
+  }
 
-  var obs = new MutationObserver(injectButtons);
-  obs.observe(document.body, { childList: true, subtree: true });
-  document.addEventListener("DOMContentLoaded", injectButtons);
-  document.querySelectorAll("nav button").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      setTimeout(injectButtons, 100);
-      setTimeout(setBadge, 200);
+  document.querySelectorAll("nav button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setTimeout(injectButtons, 150);
     });
   });
+
+  setInterval(injectButtons, 1000);
   setTimeout(injectButtons, 500);
-  setTimeout(injectButtons, 1500);
-  setTimeout(injectButtons, 3000);
 })();
