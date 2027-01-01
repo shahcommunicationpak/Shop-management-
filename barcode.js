@@ -1,11 +1,12 @@
 (function () {
   function setBadge() {
     var s = document.querySelector("header h1 span");
-    if (s) { s.textContent = "v27"; s.style.background = "#38ef7d"; s.style.color = "#000"; }
+    if (s && s.textContent !== "v28") {
+      s.textContent = "v28";
+      s.style.background = "#38ef7d";
+      s.style.color = "#000";
+    }
   }
-  setBadge();
-  setTimeout(setBadge, 800);
-  setTimeout(setBadge, 2000);
 
   function loadLib(cb) {
     if (window.JsBarcode) { cb(); return; }
@@ -161,10 +162,12 @@
     setBadge();
   }
 
-  new MutationObserver(addBtns).observe(document.body, { childList: true, subtree: true });
   document.querySelectorAll("nav button").forEach(function (b) {
-    b.addEventListener("click", function () { setTimeout(addBtns, 100); setTimeout(setBadge, 200); });
+    b.addEventListener("click", function () {
+      setTimeout(addBtns, 150);
+    });
   });
+
+  setInterval(addBtns, 1000);
   setTimeout(addBtns, 500);
-  setTimeout(addBtns, 1500);
 })();
