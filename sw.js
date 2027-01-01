@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shop-manager-v29';
+const CACHE_NAME = 'shop-manager-v30';
 const ASSETS = [
   './',
   './index.html',
