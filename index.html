@@ -918,14 +918,14 @@ toast('Selected: '+p.name);
 
 if('serviceWorker' in navigator){
 window.addEventListener('load',()=>{
-navigator.serviceWorker.register('./sw.js?v=26').then(()=>console.log('SW ✅')).catch(e=>console.log('SW err',e));
+navigator.serviceWorker.register('./sw.js?v=27').then(()=>console.log('SW ✅')).catch(e=>console.log('SW err',e));
 });
 }
 
 load();renderDashboard();refreshCustomerDropdown();loadShopInfo();updateSaleTotal();
 </script>
 <script src="./pdf.js"></script>
-<script src="./barcode.js=26"></script>
+<script src="./barcode.js?v=27"></script>
 
 </body>
 </html>
