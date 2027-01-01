@@ -1,8 +1,8 @@
 (function () {
   function setBadge() {
     var s = document.querySelector("header h1 span");
-    if (s && s.textContent !== "v30") {
-      s.textContent = "v30";
+    if (s && s.textContent !== "v31") {
+      s.textContent = "v31";
       s.style.background = "#38ef7d";
       s.style.color = "#000";
     }
